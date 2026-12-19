@@ -5,6 +5,7 @@ Lean sources in this directory formalize the admission contracts:
 - `Contracts.lean`: nested project, design, computation, and governance contracts.
 - `NoUnsupportedCertification.lean`: UTP-002, unresolved or failed mandatory obligations block certification.
 - `RevisionBinding.lean`: UTP-003, evidence cannot be reused against a different complete revision key; re-certification issues a new reference.
+- `Verdict.lean`: UTP-004, conservative verdict composition with ABSTAIN over FAIL over PASS.
 
 ## Scope boundary
 
