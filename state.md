@@ -2,55 +2,55 @@
 
 **Branch:** formal/utp-certification-kernel-v0.1  
 **Pull request:** [#2 — Formalize unified certification kernel: UTP-002–UTP-007](https://github.com/Mujshanan/struvera/pull/2)  
-**Milestone:** STR-UF-001 / UTP-002–UTP-007  
-**Status:** draft PR open; specification, fixture catalogue and Lean source drafts committed; compilation and runtime conformance not yet verified.
+**Milestone:** STR-UF-001 / UTP-002–UTP-008  
+**Status:** draft PR open; specifications and source drafts committed; Lean compilation and external conformance remain unverified.
 
 ## Completed in this branch
 
 - Nested project/design/computation/governance certification contracts.
-- UTP-004 verdict algebra: commutative, associative, idempotent composition; ABSTAIN dominates FAIL; FAIL dominates PASS; aggregate PASS implies every listed check is PASS.
-- UTP-002 theorem: unresolved or failed mandatory obligations block certification.
-- UTP-003 theorem: evidence bound to a different complete revision key cannot be reused; explicit re-certification creates a new reference bound to the target revision.
+- UTP-004 conservative verdict algebra: ABSTAIN > FAIL > PASS, with algebraic properties and aggregate-PASS implications.
+- UTP-002 fail-closed mandatory-obligation rules.
+- UTP-003 revision-bound evidence reuse and explicit re-certification binding.
 - UTP-005 four-layer trusted-computing-base interface and conditional semantic-refinement theorem.
-- UTP-006 typed attestation import boundary: parser/verifier contracts, exact revision/protocol/schema checks, trusted signer, fresh nonce, canonical payload, signature, PASS-only admission, and claim meaning.
-- UTP-007 sequential nonce-ledger model: previously used nonces are rejected; successful reservations record the nonce.
-- UTP-007 gate semantics distinguish known invalidity (FAIL) from unavailable evidence (ABSTAIN).
-- UTP-007 illustrative adversarial vector catalogue: serialization ambiguity, protocol/schema downgrade, signer substitution/revocation, signature tampering, replay, revision/dependency substitution, out-of-scope claims, non-PASS verdicts, and unavailable infrastructure.
-- CAL/CRT fixture mapping and recorded inspected Git blob identities for the existing CAL shared fixture/evaluator artifacts.
+- UTP-006 typed attestation import boundary with parser/verifier contracts, exact revision/protocol/schema checks, trusted signer, fresh nonce, canonical payload, signature, PASS-only admission and claim meaning.
+- UTP-007 sequential nonce-ledger model, replay rejection, successful reservation recording, and invalid/unavailable gate distinctions.
+- UTP-007 illustrative adversarial catalogue in Struvera.
+- UTP-008 normalized attestation admission conformance specification and CAL cross-language evaluator integration.
 
-## External conformance reference
+## External CAL conformance reference
 
 - Repository: Mujshanan/CAL
 - Draft PR: [#47](https://github.com/Mujshanan/CAL/pull/47)
-- Development branch: feature/lsm-at32a-conformance-001
-- Fixture file: cal-verify/vectors/lsm_at32a_golden.json
-- Shared evaluator: Python and Rust
-- Existing catalogue: 34 illustrative cases
+- Branch: feature/lsm-at32a-conformance-001
+- Existing LSM/AT-32 catalogue: cal-verify/vectors/lsm_at32a_golden.json (34 cases).
+- UTP-007 executable catalogue: cal-verify/vectors/utp007_attestation_golden.json (24 cases).
+- Python evaluator: cal-verify/python/utp007_admission.py
+- Rust evaluator: cal-verify/rust/src/bin/utp007_admission_vectors.rs
+- Differential runner: cal-verify/python/run_utp007_admission_vectors.py
+- Python test: cal-verify/tests/test_utp007_admission.py
+- CI invokes the UTP-007 runner after Python tests and Rust build.
 
-The CAL PR explicitly does not claim passing CI parity. The new UTP-007 Struvera catalogue is a separate specification catalogue; it has not yet been wired into the CAL Python/Rust evaluators.
+The new CAL evaluator operates on normalized gate facts. It is not a production parser, signature verifier, trust registry, or atomic durable nonce store.
 
-## Not yet established
+## Verification state
 
 - Lean compilation: not run; no Lean toolchain/Mathlib pin exists on this branch.
-- Python/Rust parity for either catalogue: not verified.
-- UTP-007 vectors are illustrative inputs, not executable differential tests yet.
-- The sequential Lean nonce model does not prove atomicity, linearizability, persistence, crash recovery, or concurrent duplicate suppression.
-- Production cryptographic digest/canonicalization correctness, signature verification, trust/revocation registry, and parser correctness are not implemented here.
+- UTP-007 Python/Rust parity: pending CI.
+- CAL-VERIFY previously failed at test collection because `cryptography` was missing from the workflow's pip install. The workflow was amended to install it, but no run for the amended head has yet been observed.
+- CAL's separate general CI also reported lint failures; these are not yet diagnosed.
+- The normalized evaluators do not establish actual parser, canonicalization, cryptographic, trust-registry, persistence, concurrency or crash-recovery correctness.
+- The sequential Lean nonce model does not prove atomicity, linearizability, persistence or crash recovery.
 - Full CRT invalidation/withdrawal lifecycle is not implemented here.
-- Engineering soundness of solvers, code rules, and structural models is not established by these policy theorems.
-- UTP-005 semantic refinement from external evidence to physical/engineering truth is not established.
-- UTP-006 parser/verifier implementation soundness and external claim truth remain TCB obligations.
-- PR checks must be reviewed after the toolchain and CI are established.
+- Engineering soundness of solvers, code rules and structural models is not established.
 
 ## Next acceptance gates
 
-1. Pin Lean and Mathlib versions; compile all certification sources, including UTP-006 and UTP-007.
-2. Correct compiler errors and add Lean CI.
-3. Turn UTP-007 vectors into shared executable Python/Rust fixtures with stable reason codes.
-4. Implement and test atomic, durable nonce reservation, including concurrent races and crash/restart recovery.
-5. Pin protocol/schema, canonicalization, digest, signature, trust and revocation artifacts.
-6. Pin the CAL contract to an immutable commit and schema digest; add a typed adapter to Struvera's RevisionKey.
-7. Obtain passing Python tests, Rust tests, and Python/Rust differential parity.
-8. Independently review UTP-002–UTP-007 assumptions and runtime correspondence.
+1. Obtain a completed CAL-VERIFY run for the latest PR head; diagnose and fix any Python, Rust or differential failures.
+2. Obtain exact Python/Rust parity on all 24 UTP-007 vectors.
+3. Diagnose the separate CAL CI lint failures without conflating them with the UTP-007 evaluator.
+4. Add real adapter tests for parser/canonicalization, signatures, trust/revocation, and durable atomic nonce reservation.
+5. Pin the CAL schema and implementation commit; add a typed adapter to Struvera's RevisionKey.
+6. Pin Lean and Mathlib, compile UTP-002–UTP-007, and add Lean CI.
+7. Independently review formal assumptions and runtime correspondence.
 
 No completion percentage is assigned until these acceptance criteria have evidence.
