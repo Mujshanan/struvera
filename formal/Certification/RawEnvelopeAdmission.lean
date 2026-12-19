@@ -2,19 +2,21 @@ import Mathlib
 import Struvera.Certification.NormalizationBoundary
 
 /-!
-UTP-010: raw-envelope admission and atomic nonce-reservation reference model.
+UTP-010 raw-envelope admission and atomic nonce-reservation reference model.
 
-This module specifies the abstract state transition only. The list ledger is
-a sequential model, not a production database. Durability, linearizability,
-crash recovery, cryptographic verification and implementation refinement
-remain external obligations.
+This module specifies an abstract state transition only. The list ledger is
+a sequential mathematical model, not a production database. Durability,
+linearizability, crash recovery, cryptographic verification and implementation
+refinement remain external obligations.
 -/
 
 namespace Struvera
 namespace Certification
 
-/-- Replay namespace: a nonce is unique within its protocol audience. -/
+/-- Replay namespace includes the trust domain to prevent cross-domain nonce
+collisions or accidental replay equivalence. -/
 structure ReplayKey where
+  trustDomain : String
   issuer : String
   protocol : String
   audience : String
@@ -29,10 +31,7 @@ structure DurableNonceLedger where
 /-- One atomic reservation transition in the reference state machine. -/
 def reserveAtomic (ledger : DurableNonceLedger) (key : ReplayKey) :
     Option DurableNonceLedger :=
-  if key ∈ ledger.used then
-    none
-  else
-    some ⟨key :: ledger.used⟩
+  if key ∈ ledger.used then none else some ⟨key :: ledger.used⟩
 
 /-- A successful reservation records the complete replay key. -/
 theorem atomic_reservation_records_key
@@ -104,7 +103,7 @@ def admitAfterGates
           nonceCommitted := atomic_reservation_records_key
             ledger key next hReserve }
 
-/-- UTP-010: every successful admission receipt contains a committed nonce. -/
+/-- Every successful admission receipt contains a committed nonce. -/
 theorem accepted_admission_has_committed_nonce
     (policy : AttestationPolicy)
     (source : SerializedEnvelope)
@@ -113,9 +112,10 @@ theorem accepted_admission_has_committed_nonce
     (ledger : DurableNonceLedger)
     (gates : RawAdmissionGates policy source raw)
     (receipt : AtomicAdmissionReceipt policy source raw)
-    (hAdmit : admitAfterGates policy source raw key ledger gates = some receipt) :
-    receipt.replayKey ∈ receipt.ledgerAfter.used := by
-  exact receipt.nonceCommitted
+    (_hAdmit :
+      admitAfterGates policy source raw key ledger gates = some receipt) :
+    receipt.replayKey ∈ receipt.ledgerAfter.used :=
+  receipt.nonceCommitted
 
 /-- A replayed key cannot produce a fresh admission receipt. -/
 theorem replay_cannot_be_admitted
