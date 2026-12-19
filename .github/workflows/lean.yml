@@ -1,14 +1,6 @@
 name: Struvera Lean CI
 
 on:
-  push:
-    branches: ["formal/utp-certification-kernel-v0.1"]
-    paths:
-      - "**/*.lean"
-      - "lean-toolchain"
-      - "lakefile.lean"
-      - "lake-manifest.json"
-      - ".github/workflows/lean.yml"
   pull_request:
     paths:
       - "**/*.lean"
@@ -27,27 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Bootstrap Elan before lake update. lean-action requires a manifest
-      # during its configuration phase, so the manifest must exist first.
-      - name: Bootstrap pinned Lean toolchain
-        shell: bash
-        run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '\n' < lean-toolchain)"
-          "$HOME/.elan/bin/lean" --version
-
-      - name: Resolve Mathlib and generate Lake manifest
-        run: lake update
-
-      - name: Preserve generated manifest for review
-        uses: actions/upload-artifact@v4
-        with:
-          name: struvera-lake-manifest
-          path: lake-manifest.json
-          if-no-files-found: error
-          retention-days: 7
-
+      # The committed lake-manifest.json pins every dependency revision.
+      # Do not run lake update in normal CI: dependency updates are deliberate
+      # changes that must be reviewed and committed separately.
       - name: Compile Struvera modules
         uses: leanprover/lean-action@v1
         with:
