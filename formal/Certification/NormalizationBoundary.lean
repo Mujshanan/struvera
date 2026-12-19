@@ -63,8 +63,10 @@ theorem normalized_output_has_provenance
     TrustDecisionDerived policy normalized.raw ∧
     NonceReservationCommitted policy normalized.raw ∧
     EnvelopeAccepted policy normalized.raw := by
+  have hSource := adapter.sourceBinding input normalized hNormalized
+  subst input
   exact
-    ⟨ adapter.sourceBinding input normalized hNormalized
+    ⟨ rfl
     , normalized.faithfulParse
     , normalized.canonicalPayloadBound
     , normalized.signatureBound
