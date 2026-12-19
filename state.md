@@ -43,14 +43,14 @@
 - General CAL CI, sidecar integration and CAL-CRT parity: passed on tested CAL head.
 - This is reduced decision-layer conformance over normalized gate facts, not proof of parser, canonicalization, cryptographic, trust-registry, durable nonce, concurrency or crash-recovery correctness.
 - UTP-009 is an assurance interface; its opaque provenance predicates remain external obligations until a verified adapter supplies evidence.
-- UTP-010 includes a protocol specification and an abstract sequential nonce/admission model. CAL PR #47 now also contains a first Python raw-envelope parser/canonicalization prototype (`cal-verify/python/utp010_raw_envelope.py`) with adversarial tests and a documented `cal-json-v1` profile. This parser does not verify signatures, resolve trust, bind expected revisions or reserve nonces; Python/Rust byte parity and fresh CI are pending. No production adapter or durable atomic nonce implementation has been verified. The abstract model does not prove implementation linearizability or crash recovery.
+- UTP-010 includes a protocol specification and an abstract sequential nonce/admission model. CAL PR #47 now contains independent Python and Rust raw-envelope parser/canonicalization prototypes, a shared 13-case raw-byte catalogue, and a differential runner wired into CAL-VERIFY-001. The `cal-json-v1` profile covers bounded UTF-8, duplicate-key rejection, strict fields, integer-only JSON, canonical payload bytes and Ed25519 signature shape. It does not verify signatures, resolve trust, bind expected revisions or reserve nonces. Fresh CI on CAL head `e991c7be0aaba598ea4ff9644375da01180aa9db` is pending; parity is not claimed until it passes. No production adapter or durable atomic nonce implementation has been verified. The abstract model does not prove implementation linearizability or crash recovery.
 - Full CRT invalidation/withdrawal lifecycle is not implemented here.
 - Engineering soundness of solvers, code rules and structural models is not established.
 
 ## Next acceptance gates
 
 1. Pin the CAL schema, canonicalization profile and implementation commit; add a typed adapter to Struvera's RevisionKey.
-2. Complete the CAL raw-envelope path: independently implement the pinned parser/canonicalizer in Rust, add shared raw-byte fixtures, and prove Python/Rust byte parity.
+2. Complete and independently review the CAL parser profile; resolve any Python/Rust differential failures from the shared raw-byte catalogue.
 3. Add Ed25519 verification, trust/revocation resolution and exact RevisionKey/dependency-closure binding.
 4. Test durable atomic nonce reservation under concurrent duplicate submissions, restart, crash and uncertain commit outcomes.
 5. Pin Lean and Mathlib for Struvera, compile UTP-002–UTP-010, and add Lean CI.
