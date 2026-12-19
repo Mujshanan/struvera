@@ -1,8 +1,9 @@
 # Struvera implementation state
 
 **Branch:** `formal/utp-certification-kernel-v0.1`  
+**Pull request:** [#2 — Formalize unified certification kernel: UTP-002 and UTP-003](https://github.com/Mujshanan/struvera/pull/2)  
 **Milestone:** STR-UF-001 / UTP-002 / UTP-003  
-**Status:** specification and Lean source drafts committed; compilation and runtime conformance not yet verified.
+**Status:** draft PR open; specification and Lean source drafts committed; compilation and runtime conformance not yet verified.
 
 ## Completed in this branch
 - Nested project/design/computation/governance certification contracts.
@@ -11,11 +12,12 @@
 - UTP-003 theorem: evidence bound to a different complete revision key cannot be reused.
 - Explicit re-certification record producing a new evidence reference bound to the target revision.
 - CAL/CRT fixture mapping for exact-key reuse, changed-key cache misses, fresh AT-32 admission, and fail-closed CAL/CRT composition.
+- Recorded inspected Git blob identities for the CAL fixture, Python evaluator, Rust evaluator, differential runner, and pytest test.
 - README and roadmap updated with Gate 0.5.
 
 ## External conformance reference
 - Repository: `Mujshanan/CAL`
-- Draft PR: #47
+- Draft PR: [#47](https://github.com/Mujshanan/CAL/pull/47)
 - Development branch: `feature/lsm-at32a-conformance-001`
 - Fixture file: `cal-verify/vectors/lsm_at32a_golden.json`
 - Shared evaluator: Python and Rust
@@ -30,10 +32,11 @@ The CAL PR explicitly does not claim passing CI parity. Struvera does not copy o
 - Full CRT invalidation/withdrawal lifecycle: not implemented here.
 - Production CAL signed-envelope, trust-registry, atomic nonce, and concurrency guarantees: outside this branch.
 - Engineering soundness of solvers, code rules, and structural models: not established by these policy theorems.
+- PR checks: no combined status checks were returned for the Struvera head commit.
 
 ## Next acceptance gates
 1. Pin Lean and Mathlib versions; compile the three Lean sources.
-2. Correct any compiler errors and add CI for Lean.
+2. Correct any compiler errors and add Lean CI.
 3. Pin the CAL contract to an immutable commit and schema digest.
 4. Add shared adversarial vectors for missing/malformed keys, dependency-closure changes, canonicalization ambiguity, and stale evidence.
 5. Obtain passing Python tests, Rust tests, and Python/Rust differential parity on the CAL PR.
