@@ -16,7 +16,17 @@ The CAL PR defines one JSON fixture catalogue consumed by:
 - Python/Rust differential runner: `cal-verify/python/run_lsm_at32_vectors.py`;
 - pytest fixture test: `cal-verify/tests/test_lsm_at32_vectors.py`.
 
-The PR description reports 34 illustrative fixtures and explicitly states that successful CI parity has not yet been established. Do not claim parity until the workflow passes.
+The inspected Git blob identities are recorded here to make the reviewed source snapshots explicit:
+
+| Artifact | Git blob SHA |
+|---|---|
+| Fixture catalogue | `a1ea86ec871688e7ce66c78f49a7206df327a4d4` |
+| Python evaluator | `7362984682a21efa9ef3348bb0718cf68fb2403b` |
+| Rust evaluator | `9e8887fb44a3d730e8f41a019ab87f3a4bd44cf5` |
+| Differential runner | `50b33e4cf817a39b1562824b89c078ad1b571db6` |
+| Python fixture test | `119c7bd8946cf932be1188ec22586dfaed3c72aa` |
+
+These are Git blob identifiers, not a production cryptographic trust pin or an immutable commit-level protocol lock. The CAL PR description reports 34 illustrative fixtures and explicitly states that successful CI parity has not yet been established. Do not claim parity until the workflow passes.
 
 ## 2. UTP-003 fixture mapping
 
