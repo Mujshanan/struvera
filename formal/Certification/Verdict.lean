@@ -77,7 +77,8 @@ theorem aggregate_abstain_head (vs : List Verdict) :
 /-- An aggregate beginning with FAIL cannot be PASS. -/
 theorem aggregate_fail_head_not_pass (vs : List Verdict) :
     aggregate (.fail :: vs) ≠ .pass := by
-  cases aggregate vs <;> simp [aggregate, combine]
+  intro h
+  cases hTail : aggregate vs <;> simp [aggregate, combine, hTail] at h
 
 /-- Aggregate admission implies that every listed check is PASS. -/
 theorem aggregate_pass_implies_all_pass :
