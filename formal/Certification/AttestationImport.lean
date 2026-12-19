@@ -77,6 +77,7 @@ structure AttestationVerifier (policy : AttestationPolicy) where
 
 /-- An import exists only when parsing and verifier admission both have proofs. -/
 structure VerifiedImport
+    (policy : AttestationPolicy)
     (parser : AttestationParser)
     (verifier : AttestationVerifier policy)
     (input : SerializedEnvelope) where
@@ -91,7 +92,7 @@ theorem verified_import_refines_claim
     (parser : AttestationParser)
     (verifier : AttestationVerifier policy)
     (input : SerializedEnvelope)
-    (imported : VerifiedImport parser verifier input) :
+    (imported : VerifiedImport policy parser verifier input) :
     FaithfulParse input imported.raw ∧
     EnvelopeAccepted policy imported.raw ∧
     verifier.claimMeaning imported.raw.revision imported.raw.claimId := by
@@ -109,7 +110,8 @@ theorem revision_mismatch_rejected
     (hMismatch : raw.revision ≠ policy.expectedRevision) :
     ¬ EnvelopeAccepted policy raw := by
   intro hAccepted
-  exact hMismatch hAccepted.2.2.1
+  rcases hAccepted with ⟨_, _, hRevision, _, _, _, _, _, _⟩
+  exact hMismatch hRevision
 
 /-- A non-PASS verdict cannot satisfy the acceptance gate. -/
 theorem nonpass_rejected
@@ -118,7 +120,8 @@ theorem nonpass_rejected
     (hNonpass : raw.verdict ≠ Verdict.pass) :
     ¬ EnvelopeAccepted policy raw := by
   intro hAccepted
-  exact hNonpass hAccepted.2.2.2.2.2.2.2.2.2
+  rcases hAccepted with ⟨_, _, _, _, _, _, _, _, hVerdict⟩
+  exact hNonpass hVerdict
 
 end Certification
 end Struvera
