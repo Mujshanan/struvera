@@ -27,5 +27,6 @@ jobs:
         with:
           auto-config: false
           build: true
+          build-args: Struvera
           test: false
           use-mathlib-cache: true
