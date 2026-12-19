@@ -1,6 +1,6 @@
 # UTP-008 — Normalized Attestation Admission Conformance
 
-**Status:** 24-vector Python/Rust differential conformance passed in CAL CI on 2026-12-19; production adapter assurance remains pending.
+**Status:** 24-vector Python/Rust differential conformance passed in CAL CI run #126; style-only runner corrections are committed and a fresh CI run is pending.
 
 ## Objective
 
@@ -11,7 +11,8 @@ The executable catalogue lives in CAL:
 - Repository: `Mujshanan/CAL`
 - PR: #47
 - Branch: `feature/lsm-at32a-conformance-001`
-- Tested head: `381346cc41c107a0c55c574ce732d5fea5c00ef1`
+- Run #126 tested head: `381346cc41c107a0c55c574ce732d5fea5c00ef1`
+- Current head after runner style corrections: `849374f5dca237125f174eb1056621038f5c75d0`
 - File: `cal-verify/vectors/utp007_attestation_golden.json`
 - Schema: `cal-utp007-attestation-conformance/1`
 
@@ -38,18 +39,22 @@ The catalogue contains 24 vectors: one positive control and 23 adversarial or pr
 
 The precedence is tested. For example, a known revision mismatch is not hidden by a later nonce-store outage.
 
-## Runtime mapping
+## Runtime mapping and observed result
 
-CAL contains separate Python and Rust reduced decision evaluators, a Python fixture test, and a differential runner. The CAL-VERIFY-001 workflow installed the Python test dependencies, ran the Python test suite, ran Rust tests, built the Rust release binaries, and ran the existing frozen vectors, LSM/AT-32 vectors, and UTP-007 vectors.
+CAL contains separate Python and Rust reduced decision evaluators, a Python fixture test, and a differential runner.
 
-**Observed result:** all stages in CAL-VERIFY-001 run #126 passed. The log reports: `PASS: 24 UTP-007 admission vectors agree across Python and Rust`.
+**CAL-VERIFY-001 run #126 passed** on head `381346cc41c107a0c55c574ce732d5fea5c00ef1`. Python tests, Rust tests, Rust release build, existing frozen vectors, LSM/AT-32 vectors, and the UTP-007 catalogue all passed. The log reports:
+
+`PASS: 24 UTP-007 admission vectors agree across Python and Rust`
+
+The subsequent general CI run #986 passed its test stages but failed Ruff on nine formatting/import findings in the two differential runner scripts. Those scripts have now been reformatted. Fresh runs #127 (CAL-VERIFY), #989 (general CI), and #107 (CAL-CRT-parity) are queued on current head `849374f5dca237125f174eb1056621038f5c75d0`; their results are pending.
 
 ## Acceptance result
 
-- [x] All 24 vectors pass the Python evaluator.
-- [x] All 24 vectors pass the Rust evaluator.
-- [x] Python and Rust outputs match expected decision and reason code.
-- [x] CI records the tested head commit and completed workflow.
+- [x] 24-vector Python/Rust parity on tested head `381346c...`.
+- [x] Python tests, Rust tests and release build on run #126.
+- [x] Exact decision and reason-code agreement.
+- [ ] Fresh CI after runner style corrections.
 - [ ] Actual parser/canonicalization, cryptographic signature, trust/revocation and durable atomic nonce-store adapters independently tested.
 - [ ] CAL schema and implementation commit pinned as the Struvera external contract.
 
