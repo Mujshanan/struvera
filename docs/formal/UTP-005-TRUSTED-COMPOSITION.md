@@ -56,12 +56,12 @@ TCB and must be reviewed and tested.
 
 ## Important limitation of the current Lean source
 
-The current Soundness.lean is deliberately conservative but still represents
-the four layer contracts as explicit proposition-valued inputs. It demonstrates
-the composition boundary; it does not prove the implementation soundness of
-any external producer. The present theorem's semantic obligations reuse the
-declared contract propositions, so it is a formal assurance interface, not a
-physical-truth theorem.
+The current Soundness.lean separates evidence propositions from distinct
+semantic propositions in a SemanticModel. Each of the four layer contracts
+provides an explicit implication from the admitted evidence proposition to its
+semantic counterpart. The composition theorem uses all four contracts. These
+implications remain supplied assumptions: the source does not prove the
+implementation soundness of any external producer or establish physical truth.
 
 A stronger next iteration should introduce distinct semantic predicates and
 verified refinement relations from serialized evidence to those predicates.
@@ -70,7 +70,7 @@ Do not replace these assumptions with untrusted Boolean flags.
 ## Acceptance criteria
 
 1. Pin Lean and Mathlib; compile all certification modules.
-2. Replace placeholder True layer relations with distinct semantic predicates.
+2. Replace the current assumed refinement implications with independently verified or bounded producer-specific soundness results.
 3. Define typed, versioned CAL attestation and revision-key schemas.
 4. Verify parser/canonicalization/signature correspondence against shared
    adversarial fixtures.
