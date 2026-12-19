@@ -2,11 +2,12 @@
 
 **Branch:** `formal/utp-certification-kernel-v0.1`  
 **Pull request:** [#2 — Formalize unified certification kernel: UTP-002 and UTP-003](https://github.com/Mujshanan/struvera/pull/2)  
-**Milestone:** STR-UF-001 / UTP-002 / UTP-003  
+**Milestone:** STR-UF-001 / UTP-002 / UTP-003 / UTP-004  
 **Status:** draft PR open; specification and Lean source drafts committed; compilation and runtime conformance not yet verified.
 
 ## Completed in this branch
 - Nested project/design/computation/governance certification contracts.
+- UTP-004 verdict algebra: commutative, associative, idempotent composition; ABSTAIN dominates FAIL; FAIL dominates PASS; aggregate PASS implies every listed check is PASS.
 - UTP-002 theorem: unresolved mandatory obligation blocks certification.
 - UTP-002 theorem: failed mandatory obligation blocks certification.
 - UTP-003 theorem: evidence bound to a different complete revision key cannot be reused.
@@ -35,12 +36,12 @@ The CAL PR explicitly does not claim passing CI parity. Struvera does not copy o
 - PR checks: no combined status checks were returned for the Struvera head commit.
 
 ## Next acceptance gates
-1. Pin Lean and Mathlib versions; compile the three Lean sources.
+1. Pin Lean and Mathlib versions; compile all four Lean sources.
 2. Correct any compiler errors and add Lean CI.
 3. Pin the CAL contract to an immutable commit and schema digest.
 4. Add shared adversarial vectors for missing/malformed keys, dependency-closure changes, canonicalization ambiguity, and stale evidence.
 5. Obtain passing Python tests, Rust tests, and Python/Rust differential parity on the CAL PR.
 6. Add a typed adapter from CAL's canonical revision key to Struvera's abstract `RevisionKey`.
-7. Independently review the UTP-002/003 proof assumptions and runtime correspondence.
+7. Independently review the UTP-002/003/004 proof assumptions and runtime correspondence.
 
 No completion percentage is assigned until these acceptance criteria have evidence.
