@@ -76,8 +76,8 @@ def decideAtomicAdmission
           ⟨proposed :: ledger.entries⟩
         .newCommitted proposed next (by simp [next])
     | some old =>
-        if exactReceiptRecovery old proposed then
-          .recoveredExisting old proposed (by simp [exactReceiptRecovery])
+        if hRecovery : exactReceiptRecovery old proposed then
+          .recoveredExisting old proposed hRecovery
         else
           .replayConflict old
 
