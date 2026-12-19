@@ -1,6 +1,6 @@
 # UTP-008 — Normalized Attestation Admission Conformance
 
-**Status:** 24-vector Python/Rust differential conformance passed in CAL CI run #126; style-only runner corrections are committed and a fresh CI run is pending.
+**Status:** fresh CAL-VERIFY and general CI passed on current CAL head; 24-vector Python/Rust parity passed. CAL-CRT Lean proof job is still running.
 
 ## Objective
 
@@ -11,8 +11,7 @@ The executable catalogue lives in CAL:
 - Repository: `Mujshanan/CAL`
 - PR: #47
 - Branch: `feature/lsm-at32a-conformance-001`
-- Run #126 tested head: `381346cc41c107a0c55c574ce732d5fea5c00ef1`
-- Current head after runner style corrections: `849374f5dca237125f174eb1056621038f5c75d0`
+- Current tested head: `849374f5dca237125f174eb1056621038f5c75d0`
 - File: `cal-verify/vectors/utp007_attestation_golden.json`
 - Schema: `cal-utp007-attestation-conformance/1`
 
@@ -43,18 +42,23 @@ The precedence is tested. For example, a known revision mismatch is not hidden b
 
 CAL contains separate Python and Rust reduced decision evaluators, a Python fixture test, and a differential runner.
 
-**CAL-VERIFY-001 run #126 passed** on head `381346cc41c107a0c55c574ce732d5fea5c00ef1`. Python tests, Rust tests, Rust release build, existing frozen vectors, LSM/AT-32 vectors, and the UTP-007 catalogue all passed. The log reports:
+**CAL-VERIFY-001 run #127 passed on current head `849374f...`.** Python verifier tests, Rust tests, Rust release build, existing frozen vectors, LSM/AT-32 vectors, and UTP-007 vectors passed. The log reports:
 
 `PASS: 24 UTP-007 admission vectors agree across Python and Rust`
 
-The subsequent general CI run #986 passed its test stages but failed Ruff on nine formatting/import findings in the two differential runner scripts. Those scripts have now been reformatted. Fresh runs #127 (CAL-VERIFY), #989 (general CI), and #107 (CAL-CRT-parity) are queued on current head `849374f5dca237125f174eb1056621038f5c75d0`; their results are pending.
+**General CI run #989 passed** on the same head: both Python 3.11 and 3.12 test/lint jobs passed, and the Tessera CAL sidecar compatibility job passed. This resolves the nine Ruff findings by reformatting both differential runner scripts.
+
+**CAL-CRT-parity run #107:** Rust CRT and Python CRT jobs passed; the Lean CRT proof/build job was still running at the last check.
 
 ## Acceptance result
 
-- [x] 24-vector Python/Rust parity on tested head `381346c...`.
-- [x] Python tests, Rust tests and release build on run #126.
-- [x] Exact decision and reason-code agreement.
-- [ ] Fresh CI after runner style corrections.
+- [x] 24-vector Python/Rust parity on current head `849374f...`.
+- [x] Python verifier tests, Rust tests and release build.
+- [x] Existing frozen vectors and LSM/AT-32 vectors.
+- [x] General CI tests and Ruff lint on Python 3.11 and 3.12.
+- [x] Tessera CAL sidecar compatibility tests.
+- [x] CAL-CRT Python and Rust jobs.
+- [ ] CAL-CRT Lean proof/build job completion.
 - [ ] Actual parser/canonicalization, cryptographic signature, trust/revocation and durable atomic nonce-store adapters independently tested.
 - [ ] CAL schema and implementation commit pinned as the Struvera external contract.
 
