@@ -10,6 +10,7 @@ Lean sources in this directory formalize the admission contracts:
 - AttestationImport.lean: UTP-006, typed serialized-envelope, parser, verifier, revision/scope gates, and conditional evidence-to-proposition import.
 - AdversarialAdmission.lean: UTP-007, sequential replay-ledger model, replay rejection, successful nonce recording, and invalid/unavailable gate distinctions.
 - NormalizationBoundary.lean: UTP-009, source-bound normalized attestation record and explicit parser/canonicalization/signature/trust/nonce provenance obligations.
+- RawEnvelopeAdmission.lean: UTP-010, abstract sequential admission transition requiring all non-nonce gates and a fresh nonce reservation before an admission receipt can exist.
 
 UTP-008 is documented in `docs/formal/UTP-008-CROSS-LANGUAGE-CONFORMANCE.md`. It defines the normalized attestation decision interface and links it to CAL's shared Python/Rust fixture catalogue. CAL-VERIFY-001 run #127 and general CI run #989 passed on CAL head `849374f...`; the 24-vector UTP-007 decision catalogue agreed across Python and Rust. CAL-CRT-parity run #107 also passed its Rust, Python and Lean proof/build jobs.
 
