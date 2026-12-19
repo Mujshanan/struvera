@@ -48,3 +48,8 @@ The Struvera branch still has no pinned Lean/Mathlib environment and its Lean so
 - `.github/workflows/lean.yml` resolves dependencies, fetches Mathlib's cache, and runs `lake build`.
 
 The first CI build is pending. The workflow generates the Lake manifest using `lake update`; until that generated manifest is reviewed and committed, transitive dependency revisions are not frozen in the repository. Do not treat the source as compiler-verified until this workflow passes.
+
+
+### CI bootstrap correction
+
+The first workflow attempt failed before compilation because `lean-action` requires `lake-manifest.json` during its configuration step. The original workflow generated the manifest afterwards. The workflow has been reordered: bootstrap the pinned Lean toolchain with Elan, run `lake update`, retain the generated manifest as a short-lived artifact, then invoke `lean-action` to build. The corrected run remains pending; no proof is compiler-verified until it succeeds. The manifest artifact must be reviewed and committed to freeze exact dependency revisions.
