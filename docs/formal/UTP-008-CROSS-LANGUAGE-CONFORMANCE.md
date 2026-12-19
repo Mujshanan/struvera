@@ -1,38 +1,31 @@
 # UTP-008 — Normalized Attestation Admission Conformance
 
-**Status:** executable conformance specification and CAL evaluator adapters committed; CI execution and Python/Rust parity pending.
+**Status:** 24-vector Python/Rust differential conformance passed in CAL CI on 2026-12-19; production adapter assurance remains pending.
 
 ## Objective
 
 UTP-008 connects UTP-006's typed import boundary and UTP-007's adversarial cases to CAL's independent implementation through a shared, versioned decision catalogue.
 
-The canonical executable catalogue lives in CAL:
+The executable catalogue lives in CAL:
 
 - Repository: `Mujshanan/CAL`
+- PR: #47
 - Branch: `feature/lsm-at32a-conformance-001`
+- Tested head: `381346cc41c107a0c55c574ce732d5fea5c00ef1`
 - File: `cal-verify/vectors/utp007_attestation_golden.json`
 - Schema: `cal-utp007-attestation-conformance/1`
 
-Struvera keeps its own formal contracts and consumes pinned CAL protocol/schema artifacts; it does not copy CAL verifier internals.
+Struvera keeps its formal contracts and consumes pinned CAL protocol/schema artifacts; it does not copy CAL verifier internals.
 
 ## Normalized input contract
 
-The current evaluator consumes normalized gate facts:
+The evaluator consumes normalized gate facts: parse state; protocol/schema/project/revision/dependency/claim matches; signer state; canonical payload validity; signature state; nonce state; and attestation verdict.
 
-- parse state: valid / malformed / ambiguous / unavailable
-- protocol, schema, project, revision and dependency-closure matches
-- claim scope authorization
-- signer status: trusted / untrusted / revoked / unavailable
-- canonical payload validity
-- signature verification state
-- nonce state: fresh / replayed / unavailable
-- attestation verdict
-
-The evaluator returns exactly:
+It returns a normalized decision and stable reason code:
 
 `{ "decision": "ACCEPT|REJECT|ABSTAIN", "reason_code": "stable.code" }`
 
-The catalogue includes 24 vectors: one positive control and 23 adversarial or precedence cases.
+The catalogue contains 24 vectors: one positive control and 23 adversarial or precedence cases.
 
 ## Required precedence
 
@@ -43,31 +36,23 @@ The catalogue includes 24 vectors: one positive control and 23 adversarial or pr
 5. Replayed nonce is rejected; unavailable nonce storage abstains.
 6. Only a fully verified PASS attestation is ACCEPT.
 
-The precedence is part of the tested interface. For example, a known revision mismatch must not be hidden by a later nonce-store outage.
+The precedence is tested. For example, a known revision mismatch is not hidden by a later nonce-store outage.
 
 ## Runtime mapping
 
-CAL now has separate Python and Rust reduced decision evaluators and a differential runner for the UTP-007 catalogue. The CI workflow invokes the Python test, builds Rust, and runs the cross-language catalogue.
+CAL contains separate Python and Rust reduced decision evaluators, a Python fixture test, and a differential runner. The CAL-VERIFY-001 workflow installed the Python test dependencies, ran the Python test suite, ran Rust tests, built the Rust release binaries, and ran the existing frozen vectors, LSM/AT-32 vectors, and UTP-007 vectors.
 
-These evaluators do **not** parse arbitrary signed bytes, verify real cryptographic signatures, resolve a production trust registry, or atomically reserve durable nonces. They test the decision semantics of already-normalized facts. The adapter that produces those facts remains a security-critical boundary.
+**Observed result:** all stages in CAL-VERIFY-001 run #126 passed. The log reports: `PASS: 24 UTP-007 admission vectors agree across Python and Rust`.
 
-## Acceptance criteria
+## Acceptance result
 
-- All 24 vectors pass the Python evaluator.
-- All 24 vectors pass the Rust evaluator.
-- Python and Rust outputs exactly match expected decision and reason code.
-- CI records the tested commit and completed workflow.
-- A separate integration test validates the actual parser, canonicalization, signature, trust and nonce-store adapters.
-- The CAL schema and implementation commit are pinned before Struvera consumes them as an external contract.
-
-## Current verification state
-
-- Files and CI invocation are committed in CAL PR #47.
-- A prior CAL-VERIFY workflow failed during Python test collection because the workflow omitted the `cryptography` dependency required by an existing CRT test.
-- The workflow install step has been amended to install `cryptography` alongside `pytest`.
-- No workflow run for the amended head has yet been observed; therefore no passing test or Python/Rust parity claim is made.
-- The separate CAL CI workflow also had lint failures; these are not equivalent to failure of the new UTP-007 evaluator and require their own diagnosis.
+- [x] All 24 vectors pass the Python evaluator.
+- [x] All 24 vectors pass the Rust evaluator.
+- [x] Python and Rust outputs match expected decision and reason code.
+- [x] CI records the tested head commit and completed workflow.
+- [ ] Actual parser/canonicalization, cryptographic signature, trust/revocation and durable atomic nonce-store adapters independently tested.
+- [ ] CAL schema and implementation commit pinned as the Struvera external contract.
 
 ## Formal boundary
 
-UTP-008 proves no cryptographic theorem. It establishes a finite conformance target for the reduced normalized decision interface. Even complete fixture parity does not prove the correctness of the normalizer, parser, cryptographic implementation, nonce persistence, concurrency control, or engineering claim.
+UTP-008 establishes finite fixture conformance for a reduced normalized decision interface. It does not prove the correctness of the normalizer, parser, cryptographic implementation, nonce persistence, concurrency control, crash recovery, or engineering claim. It is not a cryptographic theorem and must not be described as production attestation verification.
