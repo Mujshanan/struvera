@@ -10,7 +10,8 @@ Lean sources in this directory formalize the admission contracts:
 - AttestationImport.lean: UTP-006, typed serialized-envelope, parser, verifier, revision/scope gates, and conditional evidence-to-proposition import.
 - AdversarialAdmission.lean: UTP-007, sequential replay-ledger model, replay rejection, successful nonce recording, and invalid/unavailable gate distinctions.
 - NormalizationBoundary.lean: UTP-009, source-bound normalized attestation record and explicit parser/canonicalization/signature/trust/nonce provenance obligations.
-- RawEnvelopeAdmission.lean: UTP-010, abstract sequential admission transition requiring all non-nonce gates and a fresh nonce reservation before an admission receipt can exist.
+- RawEnvelopeAdmission.lean: UTP-010, abstract sequential admission transition requiring all non-nonce gates and a fresh nonce reservation before an admission receipt can exist; replay keys are scoped by trust domain, issuer, protocol, audience and nonce.
+- AtomicAdmissionRefinement.lean: UTP-010E, digest-bound replay records and distinct new-commit, exact-receipt-recovery, replay-conflict and uncertain/unavailable outcomes. Exact recovery requires raw-envelope, canonical-payload, provenance and receipt digests to match.
 
 UTP-008 is documented in `docs/formal/UTP-008-CROSS-LANGUAGE-CONFORMANCE.md`. It defines the normalized attestation decision interface and links it to CAL's shared Python/Rust fixture catalogue. CAL-VERIFY-001 run #127 and general CI run #989 passed on CAL head `849374f...`; the 24-vector UTP-007 decision catalogue agreed across Python and Rust. CAL-CRT-parity run #107 also passed its Rust, Python and Lean proof/build jobs.
 
@@ -32,7 +33,7 @@ UTP-008 tests a finite reduced decision interface over normalized gate facts. It
 
 UTP-009 defines the proof obligations that the normalization adapter must carry. The opaque predicates are contracts; they are not implementations or independently established facts until a verified runtime adapter and its evidence are supplied.
 
-UTP-010 specifies the implementation obligations for the raw-envelope path. Its atomicity and crash guarantees remain assumptions until a selected ledger backend and deployment configuration pass independent concurrency, durability and recovery tests.
+UTP-010 specifies the implementation obligations for the raw-envelope path. UTP-010E refines the sequential model to distinguish new admission, exact receipt recovery, conflicting replay and ABSTAIN on unavailable or uncertain ledger outcomes. The model does not establish production atomicity, durability, linearizability or crash recovery; these remain obligations until a selected ledger backend and deployment configuration pass independent concurrency, durability and recovery tests.
 
 ## Build status
 
