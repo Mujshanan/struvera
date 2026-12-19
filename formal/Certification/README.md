@@ -7,6 +7,7 @@ Lean sources in this directory formalize the admission contracts:
 - RevisionBinding.lean: UTP-003, evidence cannot be reused against a different complete revision key; re-certification issues a new reference.
 - Verdict.lean: UTP-004, conservative verdict composition with ABSTAIN over FAIL over PASS.
 - Soundness.lean: UTP-005, explicit four-layer trusted-computing-base interface and conditional composition theorem.
+- AttestationImport.lean: UTP-006, typed serialized-envelope, parser, verifier, revision/scope gates, and conditional evidence-to-proposition import.
 
 ## Scope boundary
 
@@ -14,7 +15,7 @@ These are formal policy and assurance-interface contracts. They do not prove the
 
 Digest fields are currently represented as strings to keep the mathematical identity interface transparent. Production integration must replace this representation with the canonical, validated digest type supplied by a pinned CAL/CRT protocol. Do not treat string equality as cryptographic verification.
 
-An external CAL PASS is evidence data, not a Lean proof term. A production adapter must validate the signed envelope, schema, protocol version, trust chain, replay policy, revision key and claim scope. The adapter's soundness is part of the trusted computing base.
+An external CAL PASS is evidence data, not a Lean proof term. UTP-006 formalizes a conditional import boundary: parser and verifier contracts must establish faithful parsing, exact protocol/schema/revision matching, trusted signer, fresh nonce, canonical payload, valid signature, PASS verdict and claim scope. The adapter's soundness is part of the trusted computing base.
 
 ## Build status
 
