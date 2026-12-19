@@ -38,3 +38,13 @@ UTP-010 specifies the implementation obligations for the raw-envelope path. UTP-
 ## Build status
 
 The Struvera branch still has no pinned Lean/Mathlib environment and its Lean sources have not been compiled. CAL's separate CRT Lean CI passing does not compile these Struvera modules. Pin the toolchain and Mathlib revision before treating this branch as build-verified.
+
+
+## Reproducible build setup
+
+- `lean-toolchain` pins Lean 4.37.0.
+- `lakefile.lean` pins Mathlib to release tag `v4.37.0`.
+- `formal/Struvera/Certification/` contains module bridge files for the import paths used by the existing `formal/Certification/` source files.
+- `.github/workflows/lean.yml` resolves dependencies, fetches Mathlib's cache, and runs `lake build`.
+
+The first CI build is pending. The workflow generates the Lake manifest using `lake update`; until that generated manifest is reviewed and committed, transitive dependency revisions are not frozen in the repository. Do not treat the source as compiler-verified until this workflow passes.
