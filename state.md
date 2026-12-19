@@ -22,29 +22,28 @@
 - Repository: Mujshanan/CAL
 - Draft PR: [#47](https://github.com/Mujshanan/CAL/pull/47)
 - Branch: feature/lsm-at32a-conformance-001
-- Tested head: `381346cc41c107a0c55c574ce732d5fea5c00ef1`
-- Existing LSM/AT-32 catalogue: cal-verify/vectors/lsm_at32a_golden.json (34 cases).
+- Current head after runner style corrections: `849374f5dca237125f174eb1056621038f5c75d0`
 - UTP-007 executable catalogue: cal-verify/vectors/utp007_attestation_golden.json (24 cases).
 - Python evaluator: cal-verify/python/utp007_admission.py
 - Rust evaluator: cal-verify/rust/src/bin/utp007_admission_vectors.rs
 - Differential runner: cal-verify/python/run_utp007_admission_vectors.py
-- Python test: cal-verify/tests/test_utp007_admission.py
 
-**CAL-VERIFY-001 run #126 passed:** Python tests, Rust tests, release build, existing frozen vectors, LSM/AT-32 vectors and UTP-007 admission vectors. The workflow log explicitly reports 24/24 UTP-007 Python/Rust agreement.
+**Observed CAL-VERIFY-001 run #126 passed** on prior tested head `381346cc41c107a0c55c574ce732d5fea5c00ef1`: Python tests, Rust tests, release build, existing frozen vectors, LSM/AT-32 vectors and UTP-007 vectors. The log explicitly reports 24/24 Python/Rust agreement.
+
+General CI run #986 passed tests but failed Ruff with nine formatting/import findings in the LSM/AT-32 and UTP-007 differential runners. Both files have been reformatted. Fresh CI runs #127 (CAL-VERIFY), #989 (general CI), and #107 (CAL-CRT-parity) are queued on the current head; do not assume they pass.
 
 ## Verification state
 
 - Lean compilation: not run; no Lean toolchain/Mathlib pin exists on this branch.
-- UTP-007 normalized Python/Rust fixture parity: passed for 24 catalogue vectors on the tested CAL head.
+- UTP-007 normalized Python/Rust fixture parity: passed on the tested CAL run #126 head; rerun pending after style-only changes.
 - This is reduced decision-layer conformance over normalized gate facts, not proof of parser, canonicalization, cryptographic, trust-registry, durable nonce, concurrency or crash-recovery correctness.
-- CAL general CI and CAL-CRT-parity workflows were still running at the last status check; do not infer their outcomes from CAL-VERIFY success.
 - The sequential Lean nonce model does not prove atomicity, linearizability, persistence or crash recovery.
 - Full CRT invalidation/withdrawal lifecycle is not implemented here.
 - Engineering soundness of solvers, code rules and structural models is not established.
 
 ## Next acceptance gates
 
-1. Review completion of the separate CAL general CI and CAL-CRT-parity workflows; diagnose any failures independently.
+1. Confirm fresh CAL-VERIFY, general CI and CAL-CRT-parity results on the current head.
 2. Add actual parser/canonicalization, cryptographic signature, trust/revocation and durable atomic nonce-store adapter tests.
 3. Pin the CAL schema and implementation commit; add a typed adapter to Struvera's RevisionKey.
 4. Pin Lean and Mathlib, compile UTP-002–UTP-007, and add Lean CI.
