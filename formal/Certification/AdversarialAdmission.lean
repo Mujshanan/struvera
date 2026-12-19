@@ -49,10 +49,9 @@ theorem successful_reservation_records_nonce
     (hReserve : reserveNonce ledger nonce = some next) :
     nonce ∈ next.used := by
   simp [reserveNonce] at hReserve
-  split at hReserve
-  · simp at hReserve
-  · cases hReserve
-    simp
+  rcases hReserve with ⟨_hFresh, hNext⟩
+  cases hNext
+  simp
 
 /-- A stage may be valid, invalid, or unavailable; unavailable is not PASS. -/
 inductive GateState
