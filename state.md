@@ -1,9 +1,9 @@
 # Struvera implementation state
 
 **Branch:** formal/utp-certification-kernel-v0.1  
-**Pull request:** [#2 — Formalize unified certification kernel: UTP-002–UTP-007](https://github.com/Mujshanan/struvera/pull/2)  
-**Milestone:** STR-UF-001 / UTP-002–UTP-009  
-**Status:** draft PR open; specifications and Lean source drafts committed; Struvera Lean compilation and production adapter assurance remain unverified.
+**Pull request:** [#2 — Formalize unified certification kernel: UTP-002–UTP-009](https://github.com/Mujshanan/struvera/pull/2)  
+**Milestone:** STR-UF-001 / UTP-002–UTP-010  
+**Status:** draft PR open; UTP-002–UTP-009 Lean source drafts and UTP-010 protocol specification committed; Struvera Lean compilation and production adapter assurance remain unverified.
 
 ## Completed in this branch
 
@@ -17,6 +17,7 @@
 - UTP-007 illustrative adversarial catalogue in Struvera.
 - UTP-008 normalized attestation admission conformance specification linked to CAL's executable Python/Rust catalogue.
 - UTP-009 formal normalization/provenance boundary requiring exact source binding and parser, canonical-payload, signature, trust, nonce and admission evidence.
+- UTP-010 raw-envelope adapter specification: strict parsing, canonical signed-field binding, cryptographic/trust/revision gates, atomic durable nonce reservation, crash semantics, raw-byte differential tests and implementation evidence requirements.
 
 ## External CAL conformance reference
 
@@ -42,14 +43,17 @@
 - General CAL CI, sidecar integration and CAL-CRT parity: passed on tested CAL head.
 - This is reduced decision-layer conformance over normalized gate facts, not proof of parser, canonicalization, cryptographic, trust-registry, durable nonce, concurrency or crash-recovery correctness.
 - UTP-009 is an assurance interface; its opaque provenance predicates remain external obligations until a verified adapter supplies evidence.
+- UTP-010 is a protocol specification only. No raw-envelope parser/canonicalizer, cryptographic/trust adapter, revision binder or durable atomic nonce implementation has been added or verified by this change.
 - Full CRT invalidation/withdrawal lifecycle is not implemented here.
 - Engineering soundness of solvers, code rules and structural models is not established.
 
 ## Next acceptance gates
 
-1. Pin the CAL schema and implementation commit; add a typed adapter to Struvera's RevisionKey.
-2. Implement and independently test the raw-envelope normalization adapter: parser/canonicalization, signed-field binding, signature, trust/revocation, revision/dependency matching and durable atomic nonce reservation.
-3. Pin Lean and Mathlib for Struvera, compile UTP-002–UTP-009, and add Lean CI.
-4. Independently review formal assumptions and runtime correspondence.
+1. Pin the CAL schema, canonicalization profile and implementation commit; add a typed adapter to Struvera's RevisionKey.
+2. Implement the raw-envelope path in CAL and shared raw-byte fixtures for Python/Rust; prove parity over bytes, not normalized booleans.
+3. Test durable atomic nonce reservation under concurrent duplicate submissions, restart, crash and uncertain commit outcomes.
+4. Pin Lean and Mathlib for Struvera, compile UTP-002–UTP-009, and add Lean CI.
+5. Formalize UTP-010's abstract nonce/admission state transition and state its implementation-refinement assumptions.
+6. Independently review formal assumptions and runtime correspondence.
 
 No completion percentage is assigned until these acceptance criteria have evidence.
