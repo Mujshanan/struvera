@@ -1,0 +1,32 @@
+{
+  "catalogue": "UTP-007",
+  "schema_version": "0.1",
+  "status": "illustrative_specification_vectors",
+  "expected_outcome_vocabulary": ["ACCEPT", "REJECT", "ABSTAIN"],
+  "vectors": [
+    {"id":"UTP007-POS-001","family":"positive_control","mutation":"none; all pinned gates valid; fresh nonce; PASS verdict","expected":"ACCEPT"},
+    {"id":"UTP007-SER-001","family":"serialization","mutation":"truncated serialized envelope","expected":"REJECT"},
+    {"id":"UTP007-SER-002","family":"serialization","mutation":"duplicate object key with conflicting values","expected":"REJECT"},
+    {"id":"UTP007-SER-003","family":"serialization","mutation":"ambiguous canonical encoding","expected":"REJECT"},
+    {"id":"UTP007-VER-001","family":"protocol_schema","mutation":"unknown protocol version","expected":"REJECT"},
+    {"id":"UTP007-VER-002","family":"protocol_schema","mutation":"unsupported or downgraded schema version","expected":"REJECT"},
+    {"id":"UTP007-SIG-001","family":"signer","mutation":"signer identity substituted after signing","expected":"REJECT"},
+    {"id":"UTP007-SIG-002","family":"signer","mutation":"signer is not in the pinned trust set","expected":"REJECT"},
+    {"id":"UTP007-SIG-003","family":"signer","mutation":"signer is revoked in the pinned trust snapshot","expected":"REJECT"},
+    {"id":"UTP007-SIG-004","family":"signature","mutation":"signature does not verify against canonical payload","expected":"REJECT"},
+    {"id":"UTP007-SIG-005","family":"signature","mutation":"payload changed while signature bytes remain unchanged","expected":"REJECT"},
+    {"id":"UTP007-REP-001","family":"replay","mutation":"nonce already reserved by prior accepted attestation","expected":"REJECT"},
+    {"id":"UTP007-REP-002","family":"replay","mutation":"same nonce submitted concurrently by two requests","expected":"REJECT"},
+    {"id":"UTP007-REP-003","family":"replay","mutation":"nonce reservation lost after process restart","expected":"ABSTAIN"},
+    {"id":"UTP007-REV-001","family":"revision","mutation":"attestation belongs to another project","expected":"REJECT"},
+    {"id":"UTP007-REV-002","family":"revision","mutation":"attestation is bound to stale revision","expected":"REJECT"},
+    {"id":"UTP007-DEP-001","family":"dependency_closure","mutation":"dependency closure changed while cached evidence is reused","expected":"REJECT"},
+    {"id":"UTP007-CLM-001","family":"claim_scope","mutation":"claim identifier is not allowed by policy","expected":"REJECT"},
+    {"id":"UTP007-CLM-002","family":"claim_scope","mutation":"claim identifier is unknown to pinned schema","expected":"REJECT"},
+    {"id":"UTP007-VRD-001","family":"verdict","mutation":"attestation verdict is FAIL","expected":"REJECT"},
+    {"id":"UTP007-VRD-002","family":"verdict","mutation":"attestation verdict is ABSTAIN","expected":"REJECT"},
+    {"id":"UTP007-AVL-001","family":"availability","mutation":"parser unavailable or times out","expected":"ABSTAIN"},
+    {"id":"UTP007-AVL-002","family":"availability","mutation":"trust registry unavailable or stale status cannot be established","expected":"ABSTAIN"},
+    {"id":"UTP007-AVL-003","family":"availability","mutation":"signature verifier unavailable","expected":"ABSTAIN"}
+  ]
+}

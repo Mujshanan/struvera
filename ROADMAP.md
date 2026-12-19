@@ -11,6 +11,20 @@ This roadmap separates research claims from implementation completion. Progress 
 
 **Exit condition:** specification is internally consistent and reviewed before implementation begins.
 
+## Gate 0.5 — Unified certification kernel
+- [x] Define nested project, design, computation, and governance contracts.
+- [x] Formalize UTP-002: unresolved or failed mandatory obligations block certification.
+- [x] Formalize UTP-003: revision-key mismatch blocks evidence reuse.
+- [x] Document the CAL/CRT ownership and conformance boundary.
+- [ ] Pin a Lean toolchain and Mathlib revision.
+- [ ] Compile all Lean sources and record exact toolchain/commit.
+- [ ] Connect the abstract revision key to the pinned CAL/CRT canonical schema.
+- [ ] Obtain passing CAL Python, Rust, and cross-language fixture CI.
+- [ ] Add malformed/missing revision-key and dependency-closure adversarial vectors.
+- [ ] Obtain independent review of the contracts and runtime integration.
+
+**Exit condition:** Lean sources compile; UTP-002 and UTP-003 are proved in the pinned environment; CAL fixture parity passes; revision identity and fail-closed behavior are demonstrated against adversarial inputs. No production certification claim before all conditions pass.
+
 ## Gate 1 — Core contracts
 - [ ] Canonical project/revision/state identity.
 - [ ] Units, dimensions, and normalized parameter representation.

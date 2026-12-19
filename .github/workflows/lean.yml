@@ -1,0 +1,32 @@
+name: Struvera Lean CI
+
+on:
+  pull_request:
+    paths:
+      - "**/*.lean"
+      - "lean-toolchain"
+      - "lakefile.lean"
+      - "lake-manifest.json"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The committed lake-manifest.json pins every dependency revision.
+      # Do not run lake update in normal CI: dependency updates are deliberate
+      # changes that must be reviewed and committed separately.
+      - name: Compile Struvera modules
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: Struvera
+          test: false
+          use-mathlib-cache: true
