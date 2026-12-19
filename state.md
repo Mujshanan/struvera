@@ -43,17 +43,18 @@
 - General CAL CI, sidecar integration and CAL-CRT parity: passed on tested CAL head.
 - This is reduced decision-layer conformance over normalized gate facts, not proof of parser, canonicalization, cryptographic, trust-registry, durable nonce, concurrency or crash-recovery correctness.
 - UTP-009 is an assurance interface; its opaque provenance predicates remain external obligations until a verified adapter supplies evidence.
-- UTP-010 includes a protocol specification and an abstract sequential nonce/admission model only. No raw-envelope parser/canonicalizer, cryptographic/trust adapter, revision binder or production durable atomic nonce implementation has been added or verified. The abstract model does not prove implementation linearizability or crash recovery.
+- UTP-010 includes a protocol specification and an abstract sequential nonce/admission model. CAL PR #47 now also contains a first Python raw-envelope parser/canonicalization prototype (`cal-verify/python/utp010_raw_envelope.py`) with adversarial tests and a documented `cal-json-v1` profile. This parser does not verify signatures, resolve trust, bind expected revisions or reserve nonces; Python/Rust byte parity and fresh CI are pending. No production adapter or durable atomic nonce implementation has been verified. The abstract model does not prove implementation linearizability or crash recovery.
 - Full CRT invalidation/withdrawal lifecycle is not implemented here.
 - Engineering soundness of solvers, code rules and structural models is not established.
 
 ## Next acceptance gates
 
 1. Pin the CAL schema, canonicalization profile and implementation commit; add a typed adapter to Struvera's RevisionKey.
-2. Implement the raw-envelope path in CAL and shared raw-byte fixtures for Python/Rust; prove parity over bytes, not normalized booleans.
-3. Test durable atomic nonce reservation under concurrent duplicate submissions, restart, crash and uncertain commit outcomes.
-4. Pin Lean and Mathlib for Struvera, compile UTP-002–UTP-009, and add Lean CI.
-5. Formalize UTP-010's abstract nonce/admission state transition and state its implementation-refinement assumptions.
-6. Independently review formal assumptions and runtime correspondence.
+2. Complete the CAL raw-envelope path: independently implement the pinned parser/canonicalizer in Rust, add shared raw-byte fixtures, and prove Python/Rust byte parity.
+3. Add Ed25519 verification, trust/revocation resolution and exact RevisionKey/dependency-closure binding.
+4. Test durable atomic nonce reservation under concurrent duplicate submissions, restart, crash and uncertain commit outcomes.
+5. Pin Lean and Mathlib for Struvera, compile UTP-002–UTP-010, and add Lean CI.
+6. Formalize UTP-010's abstract nonce/admission state transition and state its implementation-refinement assumptions.
+7. Independently review formal assumptions and runtime correspondence.
 
 No completion percentage is assigned until these acceptance criteria have evidence.
