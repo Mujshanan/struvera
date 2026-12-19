@@ -17,7 +17,8 @@
 - UTP-007 illustrative adversarial catalogue in Struvera.
 - UTP-008 normalized attestation admission conformance specification linked to CAL's executable Python/Rust catalogue.
 - UTP-009 formal normalization/provenance boundary requiring exact source binding and parser, canonical-payload, signature, trust, nonce and admission evidence.
-- UTP-010 raw-envelope adapter specification and `RawEnvelopeAdmission.lean` abstract state-machine draft: strict parsing, canonical signed-field binding, cryptographic/trust/revision gates, atomic nonce transition, crash semantics, raw-byte differential tests and implementation evidence requirements. CAL PR #47 now additionally contains UTP-010C trust/revision-resolution and UTP-010D durable atomic replay-admission contracts. UTP-010D defines the replay namespace, atomic unique reservation plus receipt transaction, exact-envelope retry recovery, uncertain-commit readback, crash/failover/rollback requirements, multi-process concurrency tests, and receipt provenance. Both are specifications only; production trust/revision adapters and durable nonce storage are not implemented.
+- UTP-010 raw-envelope adapter specification and abstract state machine. `RawEnvelopeAdmission.lean` now includes trust-domain-scoped replay keys.
+- UTP-010E `AtomicAdmissionRefinement.lean`: digest-bound replay entries; explicit `newCommitted`, `recoveredExisting`, `replayConflict` and `abstainUncertain` outcomes; exact retry recovery requires equality of raw-envelope, canonical-payload, provenance and receipt digests; unavailable/uncertain states fail closed. CAL PR #47 now additionally contains UTP-010C trust/revision-resolution and UTP-010D durable atomic replay-admission contracts. UTP-010D defines the replay namespace, atomic unique reservation plus receipt transaction, exact-envelope retry recovery, uncertain-commit readback, crash/failover/rollback requirements, multi-process concurrency tests, and receipt provenance. Both are specifications only; production trust/revision adapters and durable nonce storage are not implemented.
 
 ## External CAL conformance reference
 
@@ -55,7 +56,8 @@
 3. Implement UTP-010C authenticated trust/revocation resolution and exact RevisionKey/dependency-closure binding; Ed25519 verification currently remains a test-key prototype.
 4. Test durable atomic nonce reservation under concurrent duplicate submissions, restart, crash and uncertain commit outcomes.
 5. Pin Lean and Mathlib for Struvera, compile UTP-002–UTP-010, and add Lean CI.
-6. Formalize UTP-010's abstract nonce/admission state transition and state its implementation-refinement assumptions.
-7. Independently review formal assumptions and runtime correspondence.
+6. Compile and review the UTP-010E refinement; the new Lean source is uncompiled.
+7. Implement and test the production ledger adapter against the state-machine contract, including concurrent uniqueness, authoritative read-back after uncertain commit, crash recovery and rollback detection.
+8. Independently review formal assumptions and runtime correspondence.
 
 No completion percentage is assigned until these acceptance criteria have evidence. The latest CAL documentation-only head is `adf06c0198ff488e32c707f2aab6dfc80a813566`; the previously checked passing code head and its workflow results do not automatically verify this later documentation commit.
