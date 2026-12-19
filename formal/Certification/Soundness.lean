@@ -4,102 +4,137 @@ import Struvera.Certification.Contracts
 /-!
 UTP-005: compositional soundness and the trusted computing base.
 
-The theorem is conditional: it derives semantic engineering claims only from
-explicit layer-soundness contracts. It does not establish those contracts for
-external software or physical systems.
+The theorem is conditional on explicit refinement contracts from admitted
+evidence propositions to distinct semantic propositions. It does not establish
+those contracts for external software or physical systems.
 -/
 
 namespace Struvera
 namespace Certification
 
-/-- Semantic obligations corresponding to the admitted project contract. -/
-structure SemanticObligations (g : GovernanceContract) : Prop where
-  projectMeaning : g.computation.design.project.projectIdentityValid
-  requirementsMeaning : g.computation.design.project.requirementsComplete
-  codeMeaning : g.computation.design.project.codeApplicable
-  uncertaintyMeaning : g.computation.design.project.uncertaintyDeclared
-  geometryMeaning : g.computation.design.geometryValid
-  topologyMeaning : g.computation.design.topologyValid
-  candidateMeaning : g.computation.design.candidateTraceable
-  applicabilityMeaning : g.computation.design.systemApplicable
-  modelMeaning : g.computation.design.modelValid
-  executionMeaning : g.computation.executionAuthentic
-  responseMeaning : g.computation.responseVerified
-  numericalMeaning : g.computation.numericalChecksValid
-  codeCalculationMeaning : g.computation.codeCalculationsValid
-  detailingMeaning : g.computation.detailingValid
-  compositionMeaning : g.computation.systemCompositionValid
-  evidenceMeaning : g.evidenceComplete
-  calMeaning : g.calAdmitted
-  authorizationMeaning : g.engineerApproved
-  revisionMeaning : g.revisionIntegrity
+/-- Semantic claims are distinct from the propositions stored in the contract. -/
+structure SemanticModel (g : GovernanceContract) where
+  projectIdentity : Prop
+  requirements : Prop
+  codeApplicability : Prop
+  uncertainty : Prop
+  geometry : Prop
+  topology : Prop
+  candidateTraceability : Prop
+  systemApplicability : Prop
+  modelValidity : Prop
+  execution : Prop
+  response : Prop
+  numericalChecks : Prop
+  codeCalculations : Prop
+  detailing : Prop
+  systemComposition : Prop
+  evidence : Prop
+  calAdmission : Prop
+  engineerAuthorization : Prop
+  revisionIntegrity : Prop
 
-/-- Project-layer assurance: admitted project claims preserve their meaning. -/
-structure ProjectSoundness (g : GovernanceContract) : Prop where
-  sound :
-    g.computation.design.project.projectIdentityValid ->
-    g.computation.design.project.requirementsComplete ->
-    g.computation.design.project.codeApplicable ->
-    g.computation.design.project.uncertaintyDeclared ->
-    True
+/-- The intended semantic conclusion of a sound certification. -/
+structure SemanticObligations {g : GovernanceContract}
+    (s : SemanticModel g) : Prop where
+  projectIdentity : s.projectIdentity
+  requirements : s.requirements
+  codeApplicability : s.codeApplicability
+  uncertainty : s.uncertainty
+  geometry : s.geometry
+  topology : s.topology
+  candidateTraceability : s.candidateTraceability
+  systemApplicability : s.systemApplicability
+  modelValidity : s.modelValidity
+  execution : s.execution
+  response : s.response
+  numericalChecks : s.numericalChecks
+  codeCalculations : s.codeCalculations
+  detailing : s.detailing
+  systemComposition : s.systemComposition
+  evidence : s.evidence
+  calAdmission : s.calAdmission
+  engineerAuthorization : s.engineerAuthorization
+  revisionIntegrity : s.revisionIntegrity
 
-/-- Design-layer assurance, conditional on project-layer assurance. -/
-structure DesignSoundness (g : GovernanceContract) : Prop where
-  sound :
-    g.computation.design.geometryValid ->
-    g.computation.design.topologyValid ->
-    g.computation.design.candidateTraceable ->
-    g.computation.design.systemApplicable ->
-    g.computation.design.modelValid ->
-    True
+/-- Project evidence propositions refine to their declared semantic meanings. -/
+structure ProjectSoundness {g : GovernanceContract} (s : SemanticModel g) : Prop where
+  identity : g.computation.design.project.projectIdentityValid -> s.projectIdentity
+  requirements : g.computation.design.project.requirementsComplete -> s.requirements
+  code : g.computation.design.project.codeApplicable -> s.codeApplicability
+  uncertainty : g.computation.design.project.uncertaintyDeclared -> s.uncertainty
 
-/-- Computation-layer assurance for solver and engineering checker outputs. -/
-structure ComputationSoundness (g : GovernanceContract) : Prop where
-  sound :
-    g.computation.executionAuthentic ->
-    g.computation.responseVerified ->
-    g.computation.numericalChecksValid ->
-    g.computation.codeCalculationsValid ->
-    g.computation.detailingValid ->
-    g.computation.systemCompositionValid ->
-    True
+/-- Design evidence propositions refine to their declared semantic meanings. -/
+structure DesignSoundness {g : GovernanceContract} (s : SemanticModel g) : Prop where
+  geometry : g.computation.design.geometryValid -> s.geometry
+  topology : g.computation.design.topologyValid -> s.topology
+  candidate : g.computation.design.candidateTraceable -> s.candidateTraceability
+  applicability : g.computation.design.systemApplicable -> s.systemApplicability
+  model : g.computation.design.modelValid -> s.modelValidity
 
-/-- Governance assurance for evidence binding, CAL admission and authorization. -/
-structure GovernanceSoundness (g : GovernanceContract) : Prop where
-  sound :
-    g.evidenceComplete ->
-    g.calAdmitted ->
-    g.engineerApproved ->
-    g.revisionIntegrity ->
-    True
+/-- Computation evidence propositions refine to engineering semantic meanings. -/
+structure ComputationSoundness {g : GovernanceContract} (s : SemanticModel g) : Prop where
+  execution : g.computation.executionAuthentic -> s.execution
+  response : g.computation.responseVerified -> s.response
+  numerical : g.computation.numericalChecksValid -> s.numericalChecks
+  code : g.computation.codeCalculationsValid -> s.codeCalculations
+  detailing : g.computation.detailingValid -> s.detailing
+  composition : g.computation.systemCompositionValid -> s.systemComposition
 
-/-- Complete TCB contract: every layer must provide its assurance obligation. -/
-structure TrustedComputingBase (g : GovernanceContract) : Prop where
-  project : ProjectSoundness g
-  design : DesignSoundness g
-  computation : ComputationSoundness g
-  governance : GovernanceSoundness g
+/-- Governance evidence propositions refine to governance semantic meanings. -/
+structure GovernanceSoundness {g : GovernanceContract} (s : SemanticModel g) : Prop where
+  evidence : g.evidenceComplete -> s.evidence
+  cal : g.calAdmitted -> s.calAdmission
+  authorization : g.engineerApproved -> s.engineerAuthorization
+  revision : g.revisionIntegrity -> s.revisionIntegrity
 
-/-- UTP-005: all nested proof obligations compose under the explicit TCB. -/
+/-- Complete TCB: each certification layer supplies its refinement contract. -/
+structure TrustedComputingBase (g : GovernanceContract) where
+  semantics : SemanticModel g
+  project : ProjectSoundness semantics
+  design : DesignSoundness semantics
+  computation : ComputationSoundness semantics
+  governance : GovernanceSoundness semantics
+
+/-- UTP-005: admitted evidence entails semantic obligations only under the
+explicit soundness contracts of all four TCB layers. -/
 theorem compositional_soundness
     (g : GovernanceContract)
-    (_tcb : TrustedComputingBase g)
+    (tcb : TrustedComputingBase g)
     (h : CertifiedDecision g) :
-    SemanticObligations g := by
+    SemanticObligations tcb.semantics := by
   rcases h with ⟨hp, hr, hc, hu, hg, ht, hct, ha, hm,
     he, hresp, hn, hcode, hd, hcomp, hev, hcal, hauth, hrev⟩
   exact
-    ⟨hp, hr, hc, hu, hg, ht, hct, ha, hm,
-      he, hresp, hn, hcode, hd, hcomp, hev, hcal, hauth, hrev⟩
+    ⟨ tcb.project.identity hp
+    , tcb.project.requirements hr
+    , tcb.project.code hc
+    , tcb.project.uncertainty hu
+    , tcb.design.geometry hg
+    , tcb.design.topology ht
+    , tcb.design.candidate hct
+    , tcb.design.applicability ha
+    , tcb.design.model hm
+    , tcb.computation.execution he
+    , tcb.computation.response hresp
+    , tcb.computation.numerical hn
+    , tcb.computation.code hcode
+    , tcb.computation.detailing hd
+    , tcb.computation.composition hcomp
+    , tcb.governance.evidence hev
+    , tcb.governance.cal hcal
+    , tcb.governance.authorization hauth
+    , tcb.governance.revision hrev
+    ⟩
 
-/-- All four layer contracts are required by the TCB interface. -/
+/-- The TCB cannot be constructed without all four layer contracts. -/
 theorem tcb_requires_all_layers
     (g : GovernanceContract)
     (tcb : TrustedComputingBase g) :
-    ProjectSoundness g ∧
-    DesignSoundness g ∧
-    ComputationSoundness g ∧
-    GovernanceSoundness g :=
+    ProjectSoundness tcb.semantics ∧
+    DesignSoundness tcb.semantics ∧
+    ComputationSoundness tcb.semantics ∧
+    GovernanceSoundness tcb.semantics :=
   ⟨tcb.project, tcb.design, tcb.computation, tcb.governance⟩
 
 end Certification
