@@ -1,7 +1,7 @@
 # Struvera implementation state
 
 **Branch:** `formal/utp-certification-kernel-v0.1`  
-**Pull request:** [#2 — Formalize unified certification kernel: UTP-002 and UTP-003](https://github.com/Mujshanan/struvera/pull/2)  
+**Pull request:** [#2 — Formalize unified certification kernel: UTP-002–UTP-004](https://github.com/Mujshanan/struvera/pull/2)  
 **Milestone:** STR-UF-001 / UTP-002 / UTP-003 / UTP-004  
 **Status:** draft PR open; specification and Lean source drafts committed; compilation and runtime conformance not yet verified.
 
