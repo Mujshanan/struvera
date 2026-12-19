@@ -7,12 +7,14 @@ on:
       - "**/*.lean"
       - "lean-toolchain"
       - "lakefile.lean"
+      - "lake-manifest.json"
       - ".github/workflows/lean.yml"
   pull_request:
     paths:
       - "**/*.lean"
       - "lean-toolchain"
       - "lakefile.lean"
+      - "lake-manifest.json"
       - ".github/workflows/lean.yml"
   workflow_dispatch:
 
@@ -24,15 +26,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install pinned Lean toolchain
+
+      # Bootstrap Elan before lake update. lean-action requires a manifest
+      # during its configuration phase, so the manifest must exist first.
+      - name: Bootstrap pinned Lean toolchain
+        shell: bash
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '\n' < lean-toolchain)"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Resolve Mathlib and generate Lake manifest
+        run: lake update
+
+      - name: Preserve generated manifest for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: struvera-lake-manifest
+          path: lake-manifest.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Compile Struvera modules
         uses: leanprover/lean-action@v1
         with:
           auto-config: false
-          build: false
-          use-mathlib-cache: false
-      - name: Resolve pinned Mathlib release
-        run: lake update
-      - name: Fetch Mathlib cache
-        run: lake exe cache get
-      - name: Compile all Struvera modules
-        run: lake build
+          build: true
+          test: false
+          use-mathlib-cache: true
