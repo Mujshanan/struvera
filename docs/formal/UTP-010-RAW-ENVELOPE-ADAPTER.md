@@ -130,3 +130,10 @@ UTP-010 does not establish solver correctness, code compliance, physical adequac
 CAL PR #47 adds independent Python and Rust parser/canonicalization prototypes plus a shared raw-byte fixture catalogue and differential runner, described in `docs/formal/UTP-010A-CAL-RAW-ENVELOPE-PARSER.md`. They are intended to enforce bounded UTF-8 input, recursive duplicate-key rejection, a strict envelope/payload field allowlist, an integer-only JSON profile, canonical payload serialization, and Ed25519 signature-shape checks.
 
 This is deliberately not the complete UTP-010 adapter. The parser does not establish signature validity, signer trust or revocation, expected revision/dependency equality, nonce freshness, durable reservation, or admission. Its canonicalization profile still requires independent review and Python/Rust byte-for-byte conformance. The differential runner is wired into CAL-VERIFY-001. Run #141 passed 13/13 raw-envelope Python/Rust vectors on CAL code head `ad11db3e57c40ae1adef56eb88346e3d9bdef1af`; this establishes finite fixture conformance only, not general parser correctness or production security.
+
+
+## 10. UTP-010B signature-verification prototype
+
+CAL PR #47 adds a separate Python/Rust Ed25519 verification slice. It verifies the signature over the exact canonical payload bytes produced by UTP-010A and receives the public key from an external caller-supplied trust context. Shared fixtures cover a valid signature, a modified signature, and a modified signed payload.
+
+This establishes only finite cross-language cryptographic test behavior. It does not authenticate the trust context, establish signer authorization or revocation, validate trust snapshot freshness, bind the expected revision, or admit the attestation. CAL-VERIFY-001 run #147 is pending for these additions.
