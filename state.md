@@ -2,8 +2,8 @@
 
 **Branch:** formal/utp-certification-kernel-v0.1  
 **Pull request:** [#2 — Formalize unified certification kernel: UTP-002–UTP-007](https://github.com/Mujshanan/struvera/pull/2)  
-**Milestone:** STR-UF-001 / UTP-002–UTP-008  
-**Status:** draft PR open; specifications and source drafts committed; Lean compilation of Struvera sources and production adapter assurance remain unverified.
+**Milestone:** STR-UF-001 / UTP-002–UTP-009  
+**Status:** draft PR open; specifications and Lean source drafts committed; Struvera Lean compilation and production adapter assurance remain unverified.
 
 ## Completed in this branch
 
@@ -16,6 +16,7 @@
 - UTP-007 sequential nonce-ledger model, replay rejection, successful reservation recording, and invalid/unavailable gate distinctions.
 - UTP-007 illustrative adversarial catalogue in Struvera.
 - UTP-008 normalized attestation admission conformance specification linked to CAL's executable Python/Rust catalogue.
+- UTP-009 formal normalization/provenance boundary requiring exact source binding and parser, canonical-payload, signature, trust, nonce and admission evidence.
 
 ## External CAL conformance reference
 
@@ -28,29 +29,27 @@
 - Rust evaluator: cal-verify/rust/src/bin/utp007_admission_vectors.rs
 - Differential runner: cal-verify/python/run_utp007_admission_vectors.py
 
-**CAL-VERIFY-001 run #127 passed:** Python verifier tests, Rust tests, Rust release build, frozen vectors, LSM/AT-32 vectors, and UTP-007 vectors. The log explicitly reports 24/24 Python/Rust agreement.
+**All three CAL workflows passed on the tested head:**
 
-**General CI run #989 passed:** Python 3.11 and 3.12 tests and Ruff lint passed; Tessera CAL sidecar compatibility tests passed.
-
-**CAL-CRT-parity run #107:** Python and Rust CRT jobs passed; Lean CRT proof/build was still running at the last status check.
+- CAL-VERIFY-001 run #127: Python verifier tests, Rust tests, release build, frozen vectors, LSM/AT-32 vectors and 24/24 UTP-007 Python/Rust agreement.
+- General CI run #989: Python 3.11 and 3.12 tests/lint and Tessera CAL sidecar compatibility.
+- CAL-CRT-parity run #107: Rust CRT, Python CRT and Lean CRT proof/build.
 
 ## Verification state
 
-- Lean compilation of Struvera UTP-002–UTP-007: not run; no Lean toolchain/Mathlib pin exists on this branch.
+- Lean compilation of Struvera UTP-002–UTP-009: not run; no Lean toolchain/Mathlib pin exists on this branch.
 - UTP-007 normalized Python/Rust fixture parity: passed on current CAL head for all 24 vectors.
-- General CAL CI and sidecar integration: passed on current CAL head.
-- CAL-CRT Lean proof/build: pending at last check.
-- The conformance result is reduced decision-layer testing over normalized gate facts, not proof of parser, canonicalization, cryptographic, trust-registry, durable nonce, concurrency or crash-recovery correctness.
-- The sequential Lean nonce model does not prove atomicity, linearizability, persistence or crash recovery.
+- General CAL CI, sidecar integration and CAL-CRT parity: passed on tested CAL head.
+- This is reduced decision-layer conformance over normalized gate facts, not proof of parser, canonicalization, cryptographic, trust-registry, durable nonce, concurrency or crash-recovery correctness.
+- UTP-009 is an assurance interface; its opaque provenance predicates remain external obligations until a verified adapter supplies evidence.
 - Full CRT invalidation/withdrawal lifecycle is not implemented here.
 - Engineering soundness of solvers, code rules and structural models is not established.
 
 ## Next acceptance gates
 
-1. Confirm CAL-CRT Lean proof/build completion.
-2. Add actual parser/canonicalization, cryptographic signature, trust/revocation and durable atomic nonce-store adapter tests.
-3. Pin the CAL schema and implementation commit; add a typed adapter to Struvera's RevisionKey.
-4. Pin Lean and Mathlib for Struvera, compile UTP-002–UTP-007, and add Lean CI.
-5. Independently review formal assumptions and runtime correspondence.
+1. Pin the CAL schema and implementation commit; add a typed adapter to Struvera's RevisionKey.
+2. Implement and independently test the raw-envelope normalization adapter: parser/canonicalization, signed-field binding, signature, trust/revocation, revision/dependency matching and durable atomic nonce reservation.
+3. Pin Lean and Mathlib for Struvera, compile UTP-002–UTP-009, and add Lean CI.
+4. Independently review formal assumptions and runtime correspondence.
 
 No completion percentage is assigned until these acceptance criteria have evidence.
