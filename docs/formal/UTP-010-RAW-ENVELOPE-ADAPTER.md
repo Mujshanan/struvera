@@ -123,3 +123,10 @@ UTP-010 specifies obligations; it does not itself implement a secure parser, pro
 The Lean layer may formalize the abstract state transition and safety properties, such as uniqueness of fresh nonce commitment and the rule that ACCEPT implies a committed reservation. Those theorems remain conditional on a refinement relation connecting the implementation and storage system to the abstract model.
 
 UTP-010 does not establish solver correctness, code compliance, physical adequacy, or professional engineering approval.
+
+
+## 9. Initial CAL parser prototype status
+
+CAL PR #47 adds an initial Python parser/canonicalization slice described in `docs/formal/UTP-010A-CAL-RAW-ENVELOPE-PARSER.md`. It enforces bounded UTF-8 input, recursive duplicate-key rejection, a strict envelope/payload field allowlist, an integer-only JSON profile, canonical payload serialization, and Ed25519 signature-shape checks.
+
+This is deliberately not the complete UTP-010 adapter. The parser does not establish signature validity, signer trust or revocation, expected revision/dependency equality, nonce freshness, durable reservation, or admission. Its canonicalization profile still requires independent review and Python/Rust byte-for-byte conformance. CI for the new CAL head must pass before treating even this parser slice as test-verified.
