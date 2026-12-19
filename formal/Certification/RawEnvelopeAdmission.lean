@@ -41,10 +41,9 @@ theorem atomic_reservation_records_key
     (hReserve : reserveAtomic ledger key = some next) :
     key ∈ next.used := by
   simp [reserveAtomic] at hReserve
-  split at hReserve
-  · simp at hReserve
-  · cases hReserve
-    simp
+  rcases hReserve with ⟨_hFresh, hNext⟩
+  cases hNext
+  simp
 
 /-- A key already in the ledger cannot be freshly reserved. -/
 theorem atomic_reservation_rejects_replay
@@ -127,8 +126,8 @@ theorem replay_cannot_be_admitted
     (gates : RawAdmissionGates policy source raw)
     (hUsed : key ∈ ledger.used) :
     admitAfterGates policy source raw key ledger gates = none := by
-  simp [admitAfterGates, atomic_reservation_rejects_replay
-    ledger key hUsed]
+  unfold admitAfterGates
+  rw [atomic_reservation_rejects_replay ledger key hUsed]
 
 /-- The reference model's accepted record retains exact source identity.
 The richer parser/canonicalization provenance is supplied by UTP-009. -/
