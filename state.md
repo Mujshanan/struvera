@@ -1,9 +1,9 @@
 # Struvera implementation state
 
 **Branch:** formal/utp-certification-kernel-v0.1  
-**Pull request:** [#2 — Formalize unified certification kernel: UTP-002–UTP-009](https://github.com/Mujshanan/struvera/pull/2)  
+**Pull request:** [#2 — Formalize unified certification kernel: UTP-002–UTP-010](https://github.com/Mujshanan/struvera/pull/2)  
 **Milestone:** STR-UF-001 / UTP-002–UTP-010  
-**Status:** draft PR open; UTP-002–UTP-009 Lean source drafts and UTP-010 protocol specification committed; Struvera Lean compilation and production adapter assurance remain unverified.
+**Status:** draft PR open; UTP-002–UTP-010 Lean/specification drafts committed; Struvera Lean compilation and production adapter assurance remain unverified.
 
 ## Completed in this branch
 
@@ -24,7 +24,8 @@
 - Repository: Mujshanan/CAL
 - Draft PR: [#47](https://github.com/Mujshanan/CAL/pull/47)
 - Branch: feature/lsm-at32a-conformance-001
-- Tested head: `849374f5dca237125f174eb1056621038f5c75d0`
+- Latest checked head: `b2d46d92e1ebbf2387a2f237ba88f104bffcd284`
+- CAL PR #47 remains open and draft.
 - UTP-007 executable catalogue: cal-verify/vectors/utp007_attestation_golden.json (24 cases).
 - Python evaluator: cal-verify/python/utp007_admission.py
 - Rust evaluator: cal-verify/rust/src/bin/utp007_admission_vectors.rs
@@ -43,7 +44,7 @@
 - General CAL CI, sidecar integration and CAL-CRT parity: passed on tested CAL head.
 - This is reduced decision-layer conformance over normalized gate facts, not proof of parser, canonicalization, cryptographic, trust-registry, durable nonce, concurrency or crash-recovery correctness.
 - UTP-009 is an assurance interface; its opaque provenance predicates remain external obligations until a verified adapter supplies evidence.
-- UTP-010 includes a protocol specification and an abstract sequential nonce/admission model. CAL PR #47 now contains independent Python and Rust raw-envelope parser/canonicalization prototypes, a shared 13-case raw-byte catalogue, and a differential runner wired into CAL-VERIFY-001. The `cal-json-v1` profile covers bounded UTF-8, duplicate-key rejection, strict fields, integer-only JSON, canonical payload bytes and Ed25519 signature shape. CAL PR #47 now also adds a separate Python/Rust Ed25519 verification prototype over the exact canonical bytes, with valid-signature, modified-signature and modified-payload vectors. The verifier accepts a caller-supplied public key; it does not authenticate the trust snapshot, establish authorization/revocation, bind expected revisions or reserve nonces. CAL-VERIFY-001 run #147 passed the expanded 16-case UTP-010 catalogue on CAL code head `c403459cfb05fa25d5d1f80e1e8e4e4331e5ae52`: 13 parser/canonicalization cases plus valid-signature, modified-signature and modified-payload Ed25519 cases. The runner compares Python and Rust results. General CI run #1030 has passed. CAL-CRT-parity run #125 remains in progress. The first Rust CI attempt exposed a missing direct `serde` dependency; this was added explicitly. CAL-VERIFY-001 run #140 then exposed a Python/Rust reason-code mismatch for unpaired Unicode surrogates; Rust was corrected to detect unpaired surrogate escapes. CAL-VERIFY-001 run #141 passed on head `ad11db3e57c40ae1adef56eb88346e3d9bdef1af`: Python tests, Rust tests/build, 9 frozen vectors, 34 LSM/AT-32 vectors, 24 UTP-007 vectors, and **16/16 UTP-010 raw-envelope and Ed25519 Python/Rust vectors**. The raw-byte runner compared canonical payload bytes, signature bytes, key IDs and stable reason codes. General CI run #1018 has passed. CAL-CRT-parity run #119 remains in progress. No production adapter or durable atomic nonce implementation has been verified. The abstract model does not prove implementation linearizability or crash recovery.
+- UTP-010 includes a protocol specification and an abstract sequential nonce/admission model. CAL PR #47 now contains independent Python and Rust raw-envelope parser/canonicalization prototypes, a shared 13-case raw-byte catalogue, and a differential runner wired into CAL-VERIFY-001. The `cal-json-v1` profile covers bounded UTF-8, duplicate-key rejection, strict fields, integer-only JSON, canonical payload bytes and Ed25519 signature shape. CAL PR #47 also adds a separate Python/Rust Ed25519 verification prototype over exact canonical bytes. The verifier accepts a caller-supplied public key; it does not authenticate the trust snapshot, establish authorization/revocation, bind expected revisions or reserve nonces. UTP-010C is now specified in CAL at `docs/formal/UTP-010C-TRUST-AND-REVISION-RESOLUTION.md`, covering authenticated trust snapshots, issuer-scoped key selection, authorization, exact revision/dependency binding, TOCTOU controls and provenance. It remains a specification; no production trust resolver or revision adapter is implemented. CAL-VERIFY-001 run #147 passed the expanded 16-case UTP-010 catalogue on CAL code head `c403459cfb05fa25d5d1f80e1e8e4e4331e5ae52`: 13 parser/canonicalization cases plus valid-signature, modified-signature and modified-payload Ed25519 cases. The runner compares Python and Rust results. General CI run #1030 has passed. CAL-CRT-parity run #125 passed. A later checked CAL head `b59894aa610298d2edf25790ecbecec5de513876` has CAL-VERIFY-001 run #151, General CI run #1038 and CAL-CRT-parity run #129 all completed successfully. The UTP-010C documentation-only commit then advanced the CAL branch to `b2d46d92e1ebbf2387a2f237ba88f104bffcd284`; workflows for that exact documentation commit have not been separately checked. The first Rust CI attempt exposed a missing direct `serde` dependency; this was added explicitly. CAL-VERIFY-001 run #140 then exposed a Python/Rust reason-code mismatch for unpaired Unicode surrogates; Rust was corrected to detect unpaired surrogate escapes. CAL-VERIFY-001 run #141 passed on head `ad11db3e57c40ae1adef56eb88346e3d9bdef1af`: Python tests, Rust tests/build, 9 frozen vectors, 34 LSM/AT-32 vectors, 24 UTP-007 vectors, and **16/16 UTP-010 raw-envelope and Ed25519 Python/Rust vectors**. The raw-byte runner compared canonical payload bytes, signature bytes, key IDs and stable reason codes. General CI run #1018 has passed. CAL-CRT-parity run #119 remains in progress. No production adapter or durable atomic nonce implementation has been verified. The abstract model does not prove implementation linearizability or crash recovery.
 - Full CRT invalidation/withdrawal lifecycle is not implemented here.
 - Engineering soundness of solvers, code rules and structural models is not established.
 
@@ -51,7 +52,7 @@
 
 1. Pin the CAL schema, canonicalization profile and implementation commit; add a typed adapter to Struvera's RevisionKey.
 2. Complete and independently review the CAL parser profile; resolve any Python/Rust differential failures from the shared raw-byte catalogue.
-3. Add Ed25519 verification, trust/revocation resolution and exact RevisionKey/dependency-closure binding.
+3. Implement UTP-010C authenticated trust/revocation resolution and exact RevisionKey/dependency-closure binding; Ed25519 verification currently remains a test-key prototype.
 4. Test durable atomic nonce reservation under concurrent duplicate submissions, restart, crash and uncertain commit outcomes.
 5. Pin Lean and Mathlib for Struvera, compile UTP-002–UTP-010, and add Lean CI.
 6. Formalize UTP-010's abstract nonce/admission state transition and state its implementation-refinement assumptions.
