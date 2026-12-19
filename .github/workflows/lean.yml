@@ -1,0 +1,38 @@
+name: Struvera Lean CI
+
+on:
+  push:
+    branches: ["formal/utp-certification-kernel-v0.1"]
+    paths:
+      - "**/*.lean"
+      - "lean-toolchain"
+      - "lakefile.lean"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    paths:
+      - "**/*.lean"
+      - "lean-toolchain"
+      - "lakefile.lean"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+      - name: Resolve pinned Mathlib release
+        run: lake update
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Compile all Struvera modules
+        run: lake build
