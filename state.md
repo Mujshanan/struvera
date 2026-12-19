@@ -89,3 +89,13 @@ The branch now pins Lean 4.37.0 and Mathlib v4.37.0, adds Lake configuration, ad
 - The first apparent green build (run #4) was a false positive: the log says `warning: no targets specified and no default targets configured` followed by `Nothing to build.` It did not compile Lean modules.
 - Workflow commit `a2fefc079dfe8cc296e7ac81333e03009dae0ec8` now passes `build-args: Struvera` to `lean-action`, forcing the named library target. The run for this exact head is pending; no Lean proof is yet compiler-verified.
 - The workflow now runs on pull requests and manual dispatch, avoiding duplicate push + PR runs.
+
+
+## First explicit Lean library build: theorem-level correction
+
+- CI run #11 (`50507337133`) executed the explicit `Struvera` library target. The target was real this time: Lean built 18,486 of 18,487 build tasks before failing on one theorem in `Certification.Verdict`.
+- Exact compiler diagnostic: `formal/Certification/Verdict.lean:79:39: unsolved goals`, in `aggregate_fail_head_not_pass`. The proof's `cases aggregate vs <;> simp [aggregate, combine]` did not rewrite the dependent match as intended.
+- Corrected the proof to introduce the contradiction and split with an equation: `intro h; cases hTail : aggregate vs <;> simp [aggregate, combine, hTail] at h`.
+- Fix committed as `29af7527baa204f3b6267584455d0de49e6b7131`.
+- CI run #12 (`50507736881`) for that exact commit is queued. The library is **not yet build-green**. No further theorem or build claim is made until run #12 completes.
+- The compiler emitted non-fatal module-system warnings because legacy source files import `Mathlib` without `module` headers. These are warnings, not the current build blocker; defer cleanup until the full build is green.
