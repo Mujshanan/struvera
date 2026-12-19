@@ -103,6 +103,27 @@ theorem recovery_preserves_receipt
   rcases h with ⟨_, _, _, _, hReceipt⟩
   exact hReceipt
 
+/-- An exact retry against an existing replay record returns the old
+record as a recovery outcome, rather than creating a new ledger state. -/
+theorem exact_retry_returns_existing_receipt
+    (ledger : DurableReplayLedger)
+    (proposed old : ReplayEntry)
+    (hExisting : findReplayEntry ledger.entries proposed.key = some old)
+    (hExact : exactReceiptRecovery old proposed) :
+    decideAtomicAdmission ledger proposed true true =
+      AtomicAdmissionOutcome.recoveredExisting old proposed hExact := by
+  simp [decideAtomicAdmission, hExisting, hExact]
+
+/-- A same-key record with any provenance/digest mismatch is a conflict. -/
+theorem mismatched_retry_is_conflict
+    (ledger : DurableReplayLedger)
+    (proposed old : ReplayEntry)
+    (hExisting : findReplayEntry ledger.entries proposed.key = some old)
+    (hMismatch : ¬ exactReceiptRecovery old proposed) :
+    decideAtomicAdmission ledger proposed true true =
+      AtomicAdmissionOutcome.replayConflict old := by
+  simp [decideAtomicAdmission, hExisting, hMismatch]
+
 /-- A replay conflict and a new-commit outcome are distinct constructors. -/
 theorem replay_conflict_is_not_new_commit
     (existing : ReplayEntry)
