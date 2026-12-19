@@ -49,8 +49,8 @@ inductive AtomicAdmissionOutcome where
   | newCommitted (entry : ReplayEntry)
       (ledgerAfter : DurableReplayLedger)
       (entryRecorded : entry ∈ ledgerAfter.entries)
-  | recoveredExisting (entry : ReplayEntry)
-      (exactMatch : exactReceiptRecovery entry entry)
+  | recoveredExisting (existing proposed : ReplayEntry)
+      (exactMatch : exactReceiptRecovery existing proposed)
   | replayConflict (existing : ReplayEntry)
   | abstainUncertain
 
@@ -77,7 +77,7 @@ def decideAtomicAdmission
         .newCommitted proposed next (by simp [next])
     | some old =>
         if exactReceiptRecovery old proposed then
-          .recoveredExisting old (by simp [exactReceiptRecovery])
+          .recoveredExisting old proposed (by simp [exactReceiptRecovery])
         else
           .replayConflict old
 
