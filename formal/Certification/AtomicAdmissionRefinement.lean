@@ -91,8 +91,7 @@ theorem existing_replay_key_blocks_new_commit
     (hRecorded : proposed ∈ ledgerAfter.entries) :
     decideAtomicAdmission ledger proposed true true ≠
       AtomicAdmissionOutcome.newCommitted proposed ledgerAfter hRecorded := by
-  simp only [decideAtomicAdmission, Bool.not_true, Bool.or_false, ↓reduceIte,
-    hExisting]
+  simp [decideAtomicAdmission, hExisting]
   split <;> simp
 
 /-- Recovery preserves the exact receipt identity from the prior record. -/
