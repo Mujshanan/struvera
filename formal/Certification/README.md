@@ -16,7 +16,7 @@ UTP-008 is documented in `docs/formal/UTP-008-CROSS-LANGUAGE-CONFORMANCE.md`. It
 
 UTP-009 is documented in `docs/formal/UTP-009-NORMALIZATION-PROVENANCE.md`. It makes the trust boundary explicit: the normalized facts accepted by UTP-008 must be bound to the exact serialized source, canonical signed payload, trust decision, revision policy and committed nonce reservation.
 
-UTP-010 is specified in `docs/formal/UTP-010-RAW-ENVELOPE-ADAPTER.md`. Its first CAL runtime slice is documented in `docs/formal/UTP-010A-CAL-RAW-ENVELOPE-PARSER.md` and has independent Python and Rust parser/canonicalizer prototypes, a shared raw-byte vector catalogue and a CI differential runner on CAL PR #47. The profile rejects duplicate keys, unsupported fields/profiles, invalid UTF-8, BOM, floats, malformed signature shape and invalid Unicode scalar values. It does not verify Ed25519 signatures, resolve trust, bind an expected revision or reserve a nonce. Latest-head CI is pending.
+UTP-010 is specified in `docs/formal/UTP-010-RAW-ENVELOPE-ADAPTER.md`. Its first CAL runtime slice is documented in `docs/formal/UTP-010A-CAL-RAW-ENVELOPE-PARSER.md` and has independent Python and Rust parser/canonicalizer prototypes, a shared raw-byte vector catalogue and a CI differential runner on CAL PR #47. The profile rejects duplicate keys, unsupported fields/profiles, invalid UTF-8, BOM, floats, malformed signature shape and invalid Unicode scalar values. It does not verify Ed25519 signatures, resolve trust, bind an expected revision or reserve a nonce. CAL-VERIFY-001 run #141 passed 13/13 raw-envelope Python/Rust vectors on code head `ad11db3e57c40ae1adef56eb88346e3d9bdef1af`; this is finite parser conformance only.
 
 ## Scope boundary
 
