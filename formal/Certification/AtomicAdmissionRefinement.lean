@@ -81,14 +81,19 @@ def decideAtomicAdmission
         else
           .replayConflict old
 
-/-- The constructor for a fresh-commit outcome carries ledger membership as
-an explicit proof field. -/
-theorem new_commit_is_recorded
-    (entry : ReplayEntry)
+/-- When a replay key is already present, the decision function cannot
+return a fresh-commit outcome for the proposed entry. -/
+theorem existing_replay_key_blocks_new_commit
+    (ledger : DurableReplayLedger)
+    (proposed old : ReplayEntry)
+    (hExisting : findReplayEntry ledger.entries proposed.key = some old)
     (ledgerAfter : DurableReplayLedger)
-    (entryRecorded : entry ∈ ledgerAfter.entries) :
-    entry ∈ ledgerAfter.entries :=
-  entryRecorded
+    (hRecorded : proposed ∈ ledgerAfter.entries) :
+    decideAtomicAdmission ledger proposed true true ≠
+      AtomicAdmissionOutcome.newCommitted proposed ledgerAfter hRecorded := by
+  simp only [decideAtomicAdmission, Bool.not_true, Bool.or_false, ↓reduceIte,
+    hExisting]
+  split <;> simp
 
 /-- Recovery preserves the exact receipt identity from the prior record. -/
 theorem recovery_preserves_receipt
