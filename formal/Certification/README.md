@@ -9,8 +9,11 @@ Lean sources in this directory formalize the admission contracts:
 - Soundness.lean: UTP-005, explicit four-layer trusted-computing-base interface and conditional composition theorem.
 - AttestationImport.lean: UTP-006, typed serialized-envelope, parser, verifier, revision/scope gates, and conditional evidence-to-proposition import.
 - AdversarialAdmission.lean: UTP-007, sequential replay-ledger model, replay rejection, successful nonce recording, and invalid/unavailable gate distinctions.
+- NormalizationBoundary.lean: UTP-009, source-bound normalized attestation record and explicit parser/canonicalization/signature/trust/nonce provenance obligations.
 
-UTP-008 is documented in `docs/formal/UTP-008-CROSS-LANGUAGE-CONFORMANCE.md`. It defines the normalized attestation decision interface and links it to CAL's shared Python/Rust fixture catalogue. It is a runtime conformance specification, not a Lean proof of cryptographic correctness.
+UTP-008 is documented in `docs/formal/UTP-008-CROSS-LANGUAGE-CONFORMANCE.md`. It defines the normalized attestation decision interface and links it to CAL's shared Python/Rust fixture catalogue. CAL-VERIFY-001 run #127 and general CI run #989 passed on CAL head `849374f...`; the 24-vector UTP-007 decision catalogue agreed across Python and Rust. CAL-CRT-parity run #107 also passed its Rust, Python and Lean proof/build jobs.
+
+UTP-009 is documented in `docs/formal/UTP-009-NORMALIZATION-PROVENANCE.md`. It makes the trust boundary explicit: the normalized facts accepted by UTP-008 must be bound to the exact serialized source, canonical signed payload, trust decision, revision policy and committed nonce reservation.
 
 ## Scope boundary
 
@@ -24,6 +27,8 @@ UTP-007 adds a sequential nonce-ledger reference model. It does not prove produc
 
 UTP-008 tests a finite reduced decision interface over normalized gate facts. It does not prove that the normalizer, parser, cryptographic verifier, trust registry, or nonce store is correct.
 
+UTP-009 defines the proof obligations that the normalization adapter must carry. The opaque predicates are contracts; they are not implementations or independently established facts until a verified runtime adapter and its evidence are supplied.
+
 ## Build status
 
-The repository currently has no Lean project manifest or pinned Mathlib toolchain on the specification branch. These files are proposed Lean sources and have not been compiled in this change. Pin the toolchain and Mathlib revision before treating them as build-verified.
+The Struvera branch still has no pinned Lean/Mathlib environment and its Lean sources have not been compiled. CAL's separate CRT Lean CI passing does not compile these Struvera modules. Pin the toolchain and Mathlib revision before treating this branch as build-verified.
