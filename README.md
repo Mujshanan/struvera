@@ -47,6 +47,24 @@ The framework seeks to characterize this correspondence over parameter regions, 
 
 A scalar aggregate may summarize feasibility, but it never replaces the underlying typed checks or their evidence.
 
+## Unified certification theorem
+
+The top-level admission contract is documented in [STR-UF-001](docs/formal/STR-UF-001.md). Its Lean specification is under `formal/Certification/`.
+
+The theorem composes four nested contracts:
+
+1. Project validity.
+2. Structural design validity.
+3. Computational and engineering verification.
+4. Independent evidence governance and authorized approval.
+
+Two initial formal obligations are implemented as Lean source drafts:
+
+- **UTP-002:** unresolved or failed mandatory obligations block certification.
+- **UTP-003:** evidence bound to a different complete revision key cannot be reused.
+
+These are formal policy/identity contracts. They do not, by themselves, prove solver correctness, code interpretation correctness, cryptographic implementation correctness, or physical structural safety.
+
 ## Non-goals and safety boundaries
 
 - Struvera is not itself a finite-element solver or a replacement for commercial analysis software.
@@ -72,7 +90,11 @@ No benchmark result is considered complete until its code provisions, assumption
 - [THEORY.md](THEORY.md) — mathematical objects, assumptions, and theorem roadmap.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — module boundaries and data flow.
 - [ROADMAP.md](ROADMAP.md) — staged implementation and acceptance gates.
+- [STR-UF-001](docs/formal/STR-UF-001.md) — unified certification theorem and proof obligations.
+- [CAL/CRT conformance boundary](docs/formal/CAL-CRT-CONFORMANCE.md) — mapping to the shared CAL fixture contract.
+- [formal/Certification](formal/Certification/README.md) — Lean contract sources and build limitations.
 - [benchmarks/rc-beam-001/README.md](benchmarks/rc-beam-001/README.md) — first benchmark specification.
+- [state.md](state.md) — current implementation status and next acceptance gates.
 
 ## Development principles
 
@@ -82,7 +104,8 @@ No benchmark result is considered complete until its code provisions, assumption
 4. Treat code edition, analysis method, catalogue, and project revision as inputs to evidence identity.
 5. Prefer small reproducible benchmarks before broad code/system coverage.
 6. Report unresolved regions and abstentions rather than implying completeness.
+7. Keep Tessera orchestration, CRT lifecycle authority, and CAL verification internals outside Struvera; integrate only through pinned contracts.
 
 ## Status
 
-Research specification and architecture are being established. The presence of a module or schema does not imply a validated implementation. See [ROADMAP.md](ROADMAP.md) for current gates.
+Research specification and architecture are being established. The presence of a module or schema does not imply a validated implementation. See [ROADMAP.md](ROADMAP.md) and [state.md](state.md) for current gates.
