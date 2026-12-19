@@ -92,7 +92,7 @@ theorem aggregate_pass_implies_all_pass :
       intro h v hv
       have hHeadTail := (combine_pass_iff head (aggregate tail)).mp h
       rcases List.mem_cons.mp hv with hEq | hMem
-      · exact hHeadTail.1.symm.trans hEq.symm
+      · exact hEq.trans hHeadTail.1
       · exact ih hHeadTail.2 v hMem
 
 end Certification
