@@ -17,7 +17,7 @@
 - UTP-007 illustrative adversarial catalogue in Struvera.
 - UTP-008 normalized attestation admission conformance specification linked to CAL's executable Python/Rust catalogue.
 - UTP-009 formal normalization/provenance boundary requiring exact source binding and parser, canonical-payload, signature, trust, nonce and admission evidence.
-- UTP-010 raw-envelope adapter specification: strict parsing, canonical signed-field binding, cryptographic/trust/revision gates, atomic durable nonce reservation, crash semantics, raw-byte differential tests and implementation evidence requirements.
+- UTP-010 raw-envelope adapter specification and `RawEnvelopeAdmission.lean` abstract state-machine draft: strict parsing, canonical signed-field binding, cryptographic/trust/revision gates, atomic nonce transition, crash semantics, raw-byte differential tests and implementation evidence requirements.
 
 ## External CAL conformance reference
 
@@ -38,12 +38,12 @@
 
 ## Verification state
 
-- Lean compilation of Struvera UTP-002–UTP-009: not run; no Lean toolchain/Mathlib pin exists on this branch.
+- Lean compilation of Struvera UTP-002–UTP-010: not run; no Lean toolchain/Mathlib pin exists on this branch.
 - UTP-007 normalized Python/Rust fixture parity: passed on current CAL head for all 24 vectors.
 - General CAL CI, sidecar integration and CAL-CRT parity: passed on tested CAL head.
 - This is reduced decision-layer conformance over normalized gate facts, not proof of parser, canonicalization, cryptographic, trust-registry, durable nonce, concurrency or crash-recovery correctness.
 - UTP-009 is an assurance interface; its opaque provenance predicates remain external obligations until a verified adapter supplies evidence.
-- UTP-010 is a protocol specification only. No raw-envelope parser/canonicalizer, cryptographic/trust adapter, revision binder or durable atomic nonce implementation has been added or verified by this change.
+- UTP-010 includes a protocol specification and an abstract sequential nonce/admission model only. No raw-envelope parser/canonicalizer, cryptographic/trust adapter, revision binder or production durable atomic nonce implementation has been added or verified. The abstract model does not prove implementation linearizability or crash recovery.
 - Full CRT invalidation/withdrawal lifecycle is not implemented here.
 - Engineering soundness of solvers, code rules and structural models is not established.
 
