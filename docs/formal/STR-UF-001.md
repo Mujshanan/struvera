@@ -110,3 +110,11 @@ The top-level theorem is conditional on the soundness of each layer's evidence p
 - The engineer retains final professional authority.
 
 Struvera does not duplicate Tessera orchestration or CAL internals.
+
+## 7. UTP-004 — Fail-closed verdict composition
+
+The verdict algebra is defined in `formal/Certification/Verdict.lean` and documented in [UTP-004](UTP-004-VERDICT-ALGEBRA.md).
+
+For two check verdicts (a,b), their conservative combination is PASS only when both are PASS. ABSTAIN dominates FAIL, and FAIL dominates PASS. The operation is associative, commutative, and idempotent. Consequently, aggregation order and grouping cannot change the result, and no FAIL or ABSTAIN can be hidden by a passing check.
+
+This is an aggregation-policy theorem only. It does not establish completeness of the mandatory check set or correctness of the underlying checkers; those remain separate obligations.
