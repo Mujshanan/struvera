@@ -11,7 +11,7 @@ Lean sources in this directory formalize the admission contracts:
 - AdversarialAdmission.lean: UTP-007, sequential replay-ledger model, replay rejection, successful nonce recording, and invalid/unavailable gate distinctions.
 - NormalizationBoundary.lean: UTP-009, source-bound normalized attestation record and explicit parser/canonicalization/signature/trust/nonce provenance obligations.
 - RawEnvelopeAdmission.lean: UTP-010, abstract sequential admission transition requiring all non-nonce gates and a fresh nonce reservation before an admission receipt can exist; replay keys are scoped by trust domain, issuer, protocol, audience and nonce.
-- AtomicAdmissionRefinement.lean: UTP-010E, digest-bound replay records and distinct new-commit, exact-receipt-recovery, replay-conflict and uncertain/unavailable outcomes. Exact recovery requires raw-envelope, canonical-payload, provenance and receipt digests to match.
+- AtomicAdmissionRefinement.lean: UTP-010E, digest-bound replay records and distinct new-commit, exact-receipt-recovery, replay-conflict and uncertain/unavailable outcomes. Theorems now constrain the decision function: an existing replay key blocks fresh admission; exact retries recover the existing receipt; mismatched retries are conflicts.
 
 UTP-008 is documented in `docs/formal/UTP-008-CROSS-LANGUAGE-CONFORMANCE.md`. It defines the normalized attestation decision interface and links it to CAL's shared Python/Rust fixture catalogue. CAL-VERIFY-001 run #127 and general CI run #989 passed on CAL head `849374f...`; the 24-vector UTP-007 decision catalogue agreed across Python and Rust. CAL-CRT-parity run #107 also passed its Rust, Python and Lean proof/build jobs.
 
