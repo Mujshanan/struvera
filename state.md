@@ -1,0 +1,43 @@
+# Struvera implementation state
+
+**Branch:** `formal/utp-certification-kernel-v0.1`  
+**Milestone:** STR-UF-001 / UTP-002 / UTP-003  
+**Status:** specification and Lean source drafts committed; compilation and runtime conformance not yet verified.
+
+## Completed in this branch
+- Nested project/design/computation/governance certification contracts.
+- UTP-002 theorem: unresolved mandatory obligation blocks certification.
+- UTP-002 theorem: failed mandatory obligation blocks certification.
+- UTP-003 theorem: evidence bound to a different complete revision key cannot be reused.
+- Explicit re-certification record producing a new evidence reference bound to the target revision.
+- CAL/CRT fixture mapping for exact-key reuse, changed-key cache misses, fresh AT-32 admission, and fail-closed CAL/CRT composition.
+- README and roadmap updated with Gate 0.5.
+
+## External conformance reference
+- Repository: `Mujshanan/CAL`
+- Draft PR: #47
+- Development branch: `feature/lsm-at32a-conformance-001`
+- Fixture file: `cal-verify/vectors/lsm_at32a_golden.json`
+- Shared evaluator: Python and Rust
+- Catalogue: 34 illustrative cases
+
+The CAL PR explicitly does not claim passing CI parity. Struvera does not copy or modify CAL's internal verifier.
+
+## Not yet established
+- Lean compilation: not run; no Lean toolchain/Mathlib pin exists on this branch.
+- Python/Rust fixture parity: not verified in this task.
+- Cryptographic digest and canonicalization correctness: not proved by the Lean abstract key.
+- Full CRT invalidation/withdrawal lifecycle: not implemented here.
+- Production CAL signed-envelope, trust-registry, atomic nonce, and concurrency guarantees: outside this branch.
+- Engineering soundness of solvers, code rules, and structural models: not established by these policy theorems.
+
+## Next acceptance gates
+1. Pin Lean and Mathlib versions; compile the three Lean sources.
+2. Correct any compiler errors and add CI for Lean.
+3. Pin the CAL contract to an immutable commit and schema digest.
+4. Add shared adversarial vectors for missing/malformed keys, dependency-closure changes, canonicalization ambiguity, and stale evidence.
+5. Obtain passing Python tests, Rust tests, and Python/Rust differential parity on the CAL PR.
+6. Add a typed adapter from CAL's canonical revision key to Struvera's abstract `RevisionKey`.
+7. Independently review the UTP-002/003 proof assumptions and runtime correspondence.
+
+No completion percentage is assigned until these acceptance criteria have evidence.
