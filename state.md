@@ -79,3 +79,13 @@ The branch now pins Lean 4.37.0 and Mathlib v4.37.0, adds Lake configuration, ad
 - Workflow correction committed at `4e75fd0cf655217031536f7fecb09e7fc0ab47ea`: bootstrap the pinned Elan toolchain, run `lake update` before `lean-action`, upload the generated manifest as a review artifact, then run `lean-action` with build enabled and Mathlib cache enabled.
 - The corrected workflow has not yet produced a verified successful run. No theorem is classified as compiler-verified.
 - The generated manifest is currently retained as a workflow artifact for review; it is not yet committed to the repository. After retrieval and inspection, commit it to freeze transitive dependency revisions.
+
+
+## Lake manifest and explicit build target
+
+- Retrieved the generated `lake-manifest.json` from corrected CI run #4 artifact `17317756362`; artifact SHA-256: `f5ae43977ed30f141f15c791f018d2dfa07484e76e3fdd879b72006368e54b8c`.
+- Committed the exact generated manifest as `lake-manifest.json` in commit `72a8bfba2ec14917e4e4c977228eb2250cbc3dd3`. It pins Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` and all transitive dependencies to exact revisions.
+- Standard PR CI no longer runs `lake update`; dependency changes must be intentional and committed with the updated manifest.
+- The first apparent green build (run #4) was a false positive: the log says `warning: no targets specified and no default targets configured` followed by `Nothing to build.` It did not compile Lean modules.
+- Workflow commit `a2fefc079dfe8cc296e7ac81333e03009dae0ec8` now passes `build-args: Struvera` to `lean-action`, forcing the named library target. The run for this exact head is pending; no Lean proof is yet compiler-verified.
+- The workflow now runs on pull requests and manual dispatch, avoiding duplicate push + PR runs.
