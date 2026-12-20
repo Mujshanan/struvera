@@ -117,3 +117,42 @@ Status: planning baseline; PR dispositions are recommendations, not merge/close 
 ## Evidence and status tracking
 
 Each task should track: not started; in progress; blocked; ready for review; accepted. Add links to exact PR heads, workflow runs, fixtures, theorem declarations and review records. Do not assign percentage completion without a denominator and evidence.
+
+## P0 PR source/CI audit — batch 1 (2026-12-20)
+
+Scope: exact diffs, PR base/head metadata, exact-head GitHub Actions runs, failed-job logs, and review threads for the selected CAL, Tessera, MovingSpace and GHRS-SCALE P0 PRs. This is a targeted audit, not a review of every open PR or every production path. All selected PRs currently have no submitted reviews or inline review threads. No PR was merged, closed, rebased or modified.
+
+| Repository / PR | Exact-head evidence | Audit disposition |
+|---|---|---|
+| CAL #44 — CRT conformance / sidecar | Python CRT vectors, Rust CRT, Lean CRT, and ledger-adapter jobs passed. Rootless-Podman integration failed at container creation: Podman reported that at least one UID or GID mapping must be supplied for the private user namespace. | **Blocked.** Fix and rerun the real sandbox integration; do not skip it. This is the security-boundary test, not a cosmetic CI issue. PR is stacked on CAL #10's `feature/cal-verify-formal-002` base; resolve that dependency before mainline integration. |
+| CAL #50 — CPC-STRUCT fixtures | CAL-VERIFY-001 and CI passed. | **Candidate for review, not domain verification.** The 24 matched fixtures and hashes are consumed by Python/Rust tests, but tests validate fixture structure, pairs, verdict/lifecycle oracle consistency and digest integrity—not physical, numerical, optimality or economic verifiers. |
+| CAL #48 — freeze/release binding | Exact-head CI passed. | **Prototype only.** The implementation uses `cal-python-json-v1`, accepts caller-supplied anchor status/current sequence, and depends on truthful caller-supplied measurements. Standardize cross-language canonicalization and independently obtain/verify anchor and monotonic sequence before production use. |
+| CAL #46 — Rust verdict-core / Aeneas pilot | General CI, Rust shared-fixture workflow and Aeneas translation smoke workflow passed. | **Research pilot.** Successful translation smoke is not a proof that the generated Lean is compiled/checked or equivalent to the Rust implementation. Keep separate from the operational CAL verifier until translation output, equivalence obligations and exact trusted boundary are independently checked. |
+| Tessera #86 — project container | Exact-head Python tests passed. | **Prototype candidate.** Round-trip identity, artifact tamper and unsafe path cases are useful. Format remains a proposal; signatures, migrations, crash recovery, collaboration and production resource limits are not yet defined. |
+| Tessera #87 — foundation pack | Exact-head Python tests passed. | **Documentation only.** Keep subordinate to the chosen T01/T02 format and revision model; no independent implementation promotion. |
+| Tessera #88 — T01 manifest/lockfile validation | No workflow run returned for this exact head SHA. | **Validation missing.** Strict parser/schema checks are useful, but obtain reproducible exact-head CI before acceptance. |
+| Tessera #89 — T02 revision/envelope binding | No workflow run returned for this exact head SHA. | **Validation missing / scope limited.** Correctly adapts the existing revision store rather than creating a second VCS. Current adapter validates a linear history, not a revision DAG/branches; it does not make database rows immutable or add signatures/external anchoring. Add exact-head CI and branch-aware tests before acceptance. |
+| MovingSpace #71 — CAL sidecar integration | Exact-head Python and general test workflows passed. | **Integration branch only.** Preserve the CAL/MovingSpace ownership boundary; review this as a dependency base for #74, not as evidence that CAL is owned by MovingSpace. |
+| MovingSpace #74 — CRT transfer guard | Exact-head CAL Python tests passed. | **Blocked for production.** This branch adds CAL implementation modules under MovingSpace `src/cal/`, which conflicts with CAL being the canonical assurance repository. Extract/replace with a pinned CAL package or contract before accepting. Python-only success does not establish Rust/Lean parity; the PR itself documents outstanding key custody, external anchoring, ledger immutability and production release-path integration. |
+| MovingSpace #80 — TrustLedger acceptance | Python tests passed; Lean verification failed. | **Blocked.** Lean acceptance commands resolve unqualified `pureThm`, `gapThm` and `compilerThm` as root constants, although the declarations are namespaced under `TrustLedgerAcceptance`. Fix namespace-aware name resolution and rerun the exact-head Lean build. Reassess whether this trust-ledger tooling belongs in MovingSpace's mathematical research repository. |
+| GHRS-SCALE #6 — partition-tree repair and axiom audit | Exact-head Lean CI passed, including the custom partition-tree axiom audit. The audit accepted only the declared `propext` dependency for the audited declarations. | **Candidate for formal-build integration.** This establishes compilation and the scope of the custom axiom audit only; it is not independent mathematical review or structural engineering validation. |
+
+### Dependency and sequencing corrections
+
+1. CAL #44 is stacked on CAL #10; do not treat #44 as a mainline-ready independent PR.
+2. Tessera's project/revision chain is #86 → #88 → #89. Keep the dependency order; #88 and #89 still need exact-head CI.
+3. MovingSpace #74 is stacked on #71. Preserve the stack only if the CAL implementation is extracted from MovingSpace and replaced by the pinned CAL interface.
+4. GHRS-SCALE #6 can be reviewed independently from the blocked MovingSpace TrustLedger work.
+5. Empty review-thread results mean there is no submitted GitHub review evidence for these selected PRs; they do not mean the diffs have been approved.
+
+### Next corrective actions
+
+- [ ] CAL #44: repair private-user-namespace UID/GID mapping in the sandbox runner; rerun the real Podman integration and retain the fail-closed policy.
+- [ ] CAL #44: verify dependency PR #10 and its exact-head status before deciding the stacked integration sequence.
+- [ ] CAL #48: define an independently verified anchor interface and a cross-language canonicalization profile before production use.
+- [ ] Tessera #88/#89: trigger or otherwise obtain exact-head CI; add DAG/branch and immutable-revision-store acceptance tests.
+- [ ] MovingSpace #74: remove duplicated CAL implementation ownership from MovingSpace; consume a pinned CAL release/interface.
+- [ ] MovingSpace #80: repair namespace-aware Lean name resolution; decide repository ownership of TrustLedger.
+- [ ] Request/perform independent reviews for the selected PRs after the above blockers are resolved.
+
+Audit rule: passing CI is recorded separately from mathematical proof, runtime security, independent review, engineering validation and release readiness. No validation status is promoted by this audit.
