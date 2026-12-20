@@ -300,3 +300,10 @@ Created [Tessera #94](https://github.com/Mujshanan/Tessera/pull/94) as the consu
 **Tessera #94 head `f1af4b0202f866010ae9026356e66c4ee3371fe2`:** Python 3.12, Python 3.13 and IFC integration passed.
 
 No PR was merged. CAL #52 and Tessera #94 remain draft. MovingSpace #74 remains draft; its duplicate operational `src/cal/` implementation has not been removed. Reconcile or retire #74 only after CAL #52 is fully validated and merge sequencing is explicitly approved. Production key custody, rotation/revocation, HSM integration and external ledger anchoring remain open deployment obligations.
+
+
+### CAL #52 final exact-head gate closed (2026-12-20)
+
+Final validation on `836db2fffd087752948c8097b4cbb2b1df86b9af` is fully green. CAL-CRT-parity #178 passed all jobs, including Lean CRT, Rust CRT, Python CRT vectors, CRT ledger adapter, signed authorization/override suites on Python 3.11 and 3.12, and real rootless Podman integration. General CI #1114 passed Python 3.11 and 3.12 full suites (216 passed, 6 skipped each), lint, and Tessera sidecar compatibility.
+
+Updated [CAL #52](https://github.com/Mujshanan/CAL/pull/52) description with final results and [CAL #51](https://github.com/Mujshanan/CAL/issues/51) with acceptance status. [Tessera #94](https://github.com/Mujshanan/Tessera/pull/94) remains green on its exact head: Python 3.12, Python 3.13 and IFC integration passed. Both PRs remain draft and unmerged. CAL #52 is stacked on CAL #44; the MovingSpace #74 duplicate implementation remains untouched pending explicit merge sequencing.
