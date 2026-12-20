@@ -217,3 +217,16 @@ The effective-policy mismatch persisted after switching to `--userns=auto` and c
 ### MovingSpace #74 ownership review comment
 
 Added an account-wide consolidation comment to [MovingSpace #74](https://github.com/Mujshanan/MovingSpace/pull/74): retain draft status; move authoritative CRT transfer implementation and operational tests to CAL (or consume a pinned CAL release), keep MovingSpace-specific mathematics/research fixtures under a distinct namespace, and replace duplicate CAL engine/ledger/governance paths with a narrow consumer/conformance adapter. This is an explicit ownership blocker, not a rejection of the current Python tests. No files or PR state were changed in #74.
+
+
+### CAL #44 sandbox-policy inspection correction — current head
+
+The Podman diagnostic from run #134 identified three failed inspection assumptions: rootless Podman left `HostConfig.UsernsMode` empty while exposing non-empty UID/GID mappings; `CapDrop` did not serialize the literal `ALL`; and `HostConfig.Ulimits` did not reflect the requested rlimits. The launcher has been updated without weakening the runtime policy:
+
+- accepts the rootless inspect representation `UsernsMode` empty or `private`, while still requiring non-empty effective UID and GID maps;
+- checks `EffectiveCaps` and `BoundingCaps` are empty in the inspect payload;
+- verifies `CapEff` and `CapBnd` are zero from inside the exact image;
+- verifies `/proc/self/limits` reports the requested nofile (64/64) and fsize (16777216/16777216) limits from inside the same sandbox;
+- adds unit tests for successful and fail-closed runtime capability/rlimit checks.
+
+Current CAL #44 head: `adee0373956f39983bd7321ba420c452748f57a4`. Exact-head CAL-CRT-parity run #137, CAL-VERIFY-001 #161 and general CI #1070 were queued at the latest check. This correction remains unaccepted until the real rootless Podman integration passes and the other exact-head checks finish. No merge or security approval has been made.
