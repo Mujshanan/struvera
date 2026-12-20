@@ -264,3 +264,13 @@ Added an explicit file-level disposition comment to [MovingSpace #74](https://gi
 - Keep MovingSpace #74 draft; retain mathematical moving-space/sensitivity research there and remove/relocate the duplicate operational `src/cal/` package only after the CAL port is reviewed and validated.
 
 No code was moved between repositories in this step. The ownership decision and porting issue are now explicit; implementation remains open.
+
+
+### CAL #44 all exact-head workflows passed (2026-12-20)
+
+Final exact-head validation for `99e42c98a4d274aee083ba53060a02365038a7b9` is green:
+- CAL-CRT-parity #140: passed, including Python CRT vectors, Rust CRT, Lean CRT, ledger adapter and real rootless Podman integration;
+- CAL-VERIFY-001 #164: passed;
+- general CI #1076: passed, including Python 3.11, Python 3.12 and Tessera sidecar compatibility.
+
+This closes the identified P0 rootless-sandbox validation blocker on this PR head. It does not itself approve merge or certify production deployment/key custody. CAL #44 remains draft pending full PR review and explicit merge authorization.
