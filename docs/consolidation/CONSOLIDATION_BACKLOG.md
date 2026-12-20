@@ -156,3 +156,16 @@ Scope: exact diffs, PR base/head metadata, exact-head GitHub Actions runs, faile
 - [ ] Request/perform independent reviews for the selected PRs after the above blockers are resolved.
 
 Audit rule: passing CI is recorded separately from mathematical proof, runtime security, independent review, engineering validation and release readiness. No validation status is promoted by this audit.
+
+
+## P0 corrective execution — CAL #44 Podman namespace fix (2026-12-20)
+
+The first corrective action has been applied to the existing CAL #44 draft branch `feature/cal-crt-conformance-003`:
+
+- Replaced explicit `--userns=private` with `--userns=auto` in the rootless Podman launcher. Podman 5.4.2 rejects the explicit private mode when no UID/GID mappings are passed; automatic mode allocates mappings from the runner's configured subordinate UID/GID ranges.
+- Updated the effective-policy inspection to require the `auto` user namespace mode, rather than accepting a configuration that the runtime could not create.
+- Updated unit fixtures and policy-argument assertions to require `auto`.
+- New source commit: `bd6e2bdfa82e929a86bf8775440ab3b6b4d88197`; test commit / current PR head: `f998bdfd5b65d07538a726ea0fae06e2a2edef6c`.
+- [CAL #44](https://github.com/Mujshanan/CAL/pull/44) remains draft. Exact-head CAL-CRT-parity run [#132](https://github.com/Mujshanan/CAL/actions/runs/50683931982), CAL-VERIFY-001 [#156](https://github.com/Mujshanan/CAL/actions/runs/50683932034), and general CI [#1059](https://github.com/Mujshanan/CAL/actions/runs/50683932005) were queued/in progress at audit time.
+
+**Status: in progress, not accepted.** The critical rootless-Podman integration test must pass on the updated head; if it fails, inspect its exact logs and correct the underlying runtime configuration. This change does not close the separate CAL #10 dependency, independent security review, release anchoring, or production deployment gates.
