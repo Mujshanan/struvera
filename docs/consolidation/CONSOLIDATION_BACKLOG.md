@@ -252,3 +252,15 @@ Also passed on the same head:
 - CAL-VERIFY-001 parity job #156398262906.
 
 Lean CRT job #156398263442 was still in progress at the latest check. Therefore the rootless sandbox blocker is resolved for this exact head, but CAL #44 remains unaccepted pending Lean completion and review of the complete PR contract; no merge or security certification is implied.
+
+
+### CAL / MovingSpace ownership split — actionable disposition (2026-12-20)
+
+Created [CAL #51](https://github.com/Mujshanan/CAL/issues/51) to port the signed authorization boundary from MovingSpace #74 into CAL. Scope: Ed25519 authorization-event signing/verification, pre-dispatch checks, external-assurance admission and recovery validation, signature-aware ledger closure, adversarial tests and CAL-014 documentation.
+
+Added an explicit file-level disposition comment to [MovingSpace #74](https://github.com/Mujshanan/MovingSpace/pull/74):
+- Port `src/cal/governance.py`, `src/cal/engine.py`, `src/cal/external_assurance.py`, required ledger authorization-hash changes, tests and CAL-014 docs into CAL under issue #51.
+- Do not port `src/cal/revision_transfer.py`, its tests, or the generic `EvidenceLedger.append_once` path as competing Python CRT/ledger implementations. CAL #44 owns the Rust CRT verifier, conformance vectors, Podman boundary and CRT-specific replay guard.
+- Keep MovingSpace #74 draft; retain mathematical moving-space/sensitivity research there and remove/relocate the duplicate operational `src/cal/` package only after the CAL port is reviewed and validated.
+
+No code was moved between repositories in this step. The ownership decision and porting issue are now explicit; implementation remains open.
