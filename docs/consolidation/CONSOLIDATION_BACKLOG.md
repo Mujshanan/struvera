@@ -212,3 +212,8 @@ This is test-workflow activation and passing regression evidence; it does not by
 ### CAL #44 diagnostic follow-up
 
 The effective-policy mismatch persisted after switching to `--userns=auto` and checking the actual UID/GID mappings. A diagnostic-only commit now reports which effective policy predicates fail, while retaining the stable fail-closed rejection code. Current head `47ad524f86438e4a2cf4c6ae630417d63a155696`; exact-head runs #134, #158 and #1064 were in progress. This diagnostic is not a policy relaxation; wait for the real Podman job output before changing any further acceptance condition.
+
+
+### MovingSpace #74 ownership review comment
+
+Added an account-wide consolidation comment to [MovingSpace #74](https://github.com/Mujshanan/MovingSpace/pull/74): retain draft status; move authoritative CRT transfer implementation and operational tests to CAL (or consume a pinned CAL release), keep MovingSpace-specific mathematics/research fixtures under a distinct namespace, and replace duplicate CAL engine/ledger/governance paths with a narrow consumer/conformance adapter. This is an explicit ownership blocker, not a rejection of the current Python tests. No files or PR state were changed in #74.
