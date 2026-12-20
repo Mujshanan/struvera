@@ -194,3 +194,21 @@ Updated [MovingSpace #80](https://github.com/Mujshanan/MovingSpace/pull/80) to u
 - Tests run #167: passed.
 
 This verifies the acceptance harness compiles and its expected verdict cases execute. It does not certify the underlying trust-ledger design or remove the deliberately open-gap fixture. PR #80 remains open; no merge action taken.
+
+
+## P0 corrective execution — Tessera T01/T02 CI activation (2026-12-20)
+
+The absence of exact-head CI for Tessera #88/#89 was caused by `.github/workflows/tests.yml` filtering `pull_request.branches` to a fixed list that omitted the actual stacked target branches (`feat/tessera-project-container-ci-fix` for #88 and `t01/project-format-schema-validation` for #89). The push branch list also omitted the feature branches.
+
+Updated the workflow branch filters on the three linked branches so the test workflow covers `feat/tessera-project-container-ci-fix`, `t01/**`, and `t02/**` for both push and pull-request events. This keeps the chain's CI definition consistent across the base/head stack and avoids changing the PR target branches.
+
+Exact-head results:
+- Tessera #86 head `272fc896f36c52514e69fec51f32ec48313ac2ee`: Python tests run #1670 passed; push run #1668 passed.
+- Tessera #88 head `3f18fcf901002c185149b2716bdec1d55dedfa42`: Python tests run #1672 passed; push run #1669 passed.
+- Tessera #89 head `71acfd9f5bf4016c22f9c335829db6c7b30eb77f`: Python tests run #1673 passed; push run #1671 passed.
+
+This is test-workflow activation and passing regression evidence; it does not by itself establish schema completeness, revision-DAG support, cryptographic authenticity, or production readiness. All three PRs remain open/draft and unmerged.
+
+### CAL #44 diagnostic follow-up
+
+The effective-policy mismatch persisted after switching to `--userns=auto` and checking the actual UID/GID mappings. A diagnostic-only commit now reports which effective policy predicates fail, while retaining the stable fail-closed rejection code. Current head `47ad524f86438e4a2cf4c6ae630417d63a155696`; exact-head runs #134, #158 and #1064 were in progress. This diagnostic is not a policy relaxation; wait for the real Podman job output before changing any further acceptance condition.
