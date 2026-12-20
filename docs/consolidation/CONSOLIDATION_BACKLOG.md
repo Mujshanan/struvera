@@ -237,3 +237,18 @@ Current CAL #44 head: `adee0373956f39983bd7321ba420c452748f57a4`. Exact-head CAL
 The next real rootless Podman run passed the launcher’s effective-policy inspection and in-sandbox capability/rlimit checks, then reached the verifier. The integration test failed afterward because it expected host/container telemetry fields (`uid`, `gid`, `cap_eff`, mount/network flags) in the verifier JSON. The verifier protocol intentionally returns only `{verdict, reason, evidence}`; those runtime properties are enforced independently before dispatch. Updated the integration test to assert the actual decision envelope for its deliberately incomplete request (`ABSTAIN`, `INVALID_OR_INCOMPLETE_EVIDENCE`, empty evidence), rather than inventing telemetry fields in the verifier API.
 
 Current CAL #44 head: `99e42c98a4d274aee083ba53060a02365038a7b9`. Exact-head CAL-CRT-parity #140: Python vectors and Rust passed; rootless Podman integration and Lean were still running at last check; ledger adapter was still running. CAL-VERIFY-001 #164 and general CI #1076 were still running. The prior rootless run's policy gate did pass, but the corrected integration assertion has not yet been validated on a completed exact-head run. CAL #44 remains unaccepted and unmerged.
+
+
+### CAL #44 exact-head validation update — rootless gate passed (2026-12-20)
+
+On head `99e42c98a4d274aee083ba53060a02365038a7b9`, the corrected real rootless Podman integration passed: workflow #140, job `rootless-podman-integration` #156398263526. The run built the pinned verifier image, configured subordinate UID/GID mappings and cgroup v2, and completed the real enforcement test successfully.
+
+Also passed on the same head:
+- Python CRT vectors #156398263435;
+- Rust CRT #156398263364;
+- CRT ledger adapter #156398263145;
+- Python/Rust parity #156398262906;
+- CAL general CI Python 3.11 #156398262968, Python 3.12 #156398263006, and Tessera sidecar compatibility #156398262668;
+- CAL-VERIFY-001 parity job #156398262906.
+
+Lean CRT job #156398263442 was still in progress at the latest check. Therefore the rootless sandbox blocker is resolved for this exact head, but CAL #44 remains unaccepted pending Lean completion and review of the complete PR contract; no merge or security certification is implied.
