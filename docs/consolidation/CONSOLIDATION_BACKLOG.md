@@ -230,3 +230,10 @@ The Podman diagnostic from run #134 identified three failed inspection assumptio
 - adds unit tests for successful and fail-closed runtime capability/rlimit checks.
 
 Current CAL #44 head: `adee0373956f39983bd7321ba420c452748f57a4`. Exact-head CAL-CRT-parity run #137, CAL-VERIFY-001 #161 and general CI #1070 were queued at the latest check. This correction remains unaccepted until the real rootless Podman integration passes and the other exact-head checks finish. No merge or security approval has been made.
+
+
+### CAL #44 rootless integration — protocol assertion correction (2026-12-20)
+
+The next real rootless Podman run passed the launcher’s effective-policy inspection and in-sandbox capability/rlimit checks, then reached the verifier. The integration test failed afterward because it expected host/container telemetry fields (`uid`, `gid`, `cap_eff`, mount/network flags) in the verifier JSON. The verifier protocol intentionally returns only `{verdict, reason, evidence}`; those runtime properties are enforced independently before dispatch. Updated the integration test to assert the actual decision envelope for its deliberately incomplete request (`ABSTAIN`, `INVALID_OR_INCOMPLETE_EVIDENCE`, empty evidence), rather than inventing telemetry fields in the verifier API.
+
+Current CAL #44 head: `99e42c98a4d274aee083ba53060a02365038a7b9`. Exact-head CAL-CRT-parity #140: Python vectors and Rust passed; rootless Podman integration and Lean were still running at last check; ledger adapter was still running. CAL-VERIFY-001 #164 and general CI #1076 were still running. The prior rootless run's policy gate did pass, but the corrected integration assertion has not yet been validated on a completed exact-head run. CAL #44 remains unaccepted and unmerged.
