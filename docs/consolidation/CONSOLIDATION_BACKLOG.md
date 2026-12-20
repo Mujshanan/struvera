@@ -163,9 +163,34 @@ Audit rule: passing CI is recorded separately from mathematical proof, runtime s
 The first corrective action has been applied to the existing CAL #44 draft branch `feature/cal-crt-conformance-003`:
 
 - Replaced explicit `--userns=private` with `--userns=auto` in the rootless Podman launcher. Podman 5.4.2 rejects the explicit private mode when no UID/GID mappings are passed; automatic mode allocates mappings from the runner's configured subordinate UID/GID ranges.
-- Updated the effective-policy inspection to require the `auto` user namespace mode, rather than accepting a configuration that the runtime could not create.
+- Podman normalizes an auto-created namespace to `HostConfig.UsernsMode=private` in inspect. The launcher therefore requires the requested `--userns=auto` mode and independently checks that the inspected `IDMappings.UidMap` and `IDMappings.GidMap` are both non-empty.
 - Updated unit fixtures and policy-argument assertions to require `auto`.
 - New source commit: `bd6e2bdfa82e929a86bf8775440ab3b6b4d88197`; test commit / current PR head: `f998bdfd5b65d07538a726ea0fae06e2a2edef6c`.
 - [CAL #44](https://github.com/Mujshanan/CAL/pull/44) remains draft. Exact-head CAL-CRT-parity run [#132](https://github.com/Mujshanan/CAL/actions/runs/50683931982), CAL-VERIFY-001 [#156](https://github.com/Mujshanan/CAL/actions/runs/50683932034), and general CI [#1059](https://github.com/Mujshanan/CAL/actions/runs/50683932005) were queued/in progress at audit time.
 
 **Status: in progress, not accepted.** The critical rootless-Podman integration test must pass on the updated head; if it fails, inspect its exact logs and correct the underlying runtime configuration. This change does not close the separate CAL #10 dependency, independent security review, release anchoring, or production deployment gates.
+
+
+## P0 corrective execution — second exact-head results (2026-12-20)
+
+### CAL #44 follow-up
+
+The first `--userns=auto` change allowed Podman to create the container, but the first post-change integration run failed at effective-policy inspection. Podman reports the created namespace as `HostConfig.UsernsMode=private` and exposes the actual maps under `HostConfig.IDMappings`; checking for the literal string `auto` was incorrect. This is a runtime-inspection normalization, not permission to accept an unmapped namespace.
+
+The launcher now:
+- requests `--userns=auto`;
+- accepts Podman's normalized `UsernsMode=private` only when both `IDMappings.UidMap` and `IDMappings.GidMap` are non-empty;
+- fails closed if either mapping is absent;
+- includes a unit negative case for empty effective maps.
+
+Current CAL #44 head: `9d422ca7498a4de83beec379846a9beb703bde1c`. Exact-head runs #133 (CAL-CRT-parity), #157 (CAL-VERIFY-001), and #1062 (general CI) were in progress at the latest check. The previous head's CI passed except for the now-corrected inspection mismatch; the new head still needs a green real Podman integration.
+
+### MovingSpace #80 Lean acceptance fix
+
+Updated [MovingSpace #80](https://github.com/Mujshanan/MovingSpace/pull/80) to use fully qualified theorem names in the TrustLedger acceptance commands. The command elaborator received raw identifiers and attempted to resolve `pureThm`, `gapThm`, and `compilerThm` at the root namespace; qualifying them as `TrustLedgerAcceptance.*` fixes the actual lookup failure without weakening the acceptance checks.
+
+- New head: `2f7dbaad01a6c1a079f6e6f99aefb63302836262`.
+- Lean 4 verification run #166: passed.
+- Tests run #167: passed.
+
+This verifies the acceptance harness compiles and its expected verdict cases execute. It does not certify the underlying trust-ledger design or remove the deliberately open-gap fixture. PR #80 remains open; no merge action taken.
