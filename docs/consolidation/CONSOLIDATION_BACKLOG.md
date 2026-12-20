@@ -307,3 +307,24 @@ No PR was merged. CAL #52 and Tessera #94 remain draft. MovingSpace #74 remains 
 Final validation on `836db2fffd087752948c8097b4cbb2b1df86b9af` is fully green. CAL-CRT-parity #178 passed all jobs, including Lean CRT, Rust CRT, Python CRT vectors, CRT ledger adapter, signed authorization/override suites on Python 3.11 and 3.12, and real rootless Podman integration. General CI #1114 passed Python 3.11 and 3.12 full suites (216 passed, 6 skipped each), lint, and Tessera sidecar compatibility.
 
 Updated [CAL #52](https://github.com/Mujshanan/CAL/pull/52) description with final results and [CAL #51](https://github.com/Mujshanan/CAL/issues/51) with acceptance status. [Tessera #94](https://github.com/Mujshanan/Tessera/pull/94) remains green on its exact head: Python 3.12, Python 3.13 and IFC integration passed. Both PRs remain draft and unmerged. CAL #52 is stacked on CAL #44; the MovingSpace #74 duplicate implementation remains untouched pending explicit merge sequencing.
+
+
+### CAL mainline lineage reconciliation — integration blocker found (2026-12-20)
+
+A follow-up ancestry review found that the green CAL feature stack is not yet a clean mainline integration:
+
+- [CAL #10](https://github.com/Mujshanan/CAL/pull/10) is currently `mergeable=false` / `dirty`. Its base `feature/cal-verify-formal-001` and head `feature/cal-verify-formal-002` are from a long-lived lineage diverged from current `main` (the formal-002 head compares as 232 commits ahead / 128 behind main).
+- [CAL #44](https://github.com/Mujshanan/CAL/pull/44) is clean only against the #10 feature branch. It carries the validated CRT/conformance and rootless Podman patch set, but is not mainline-ready while its parent lineage is unresolved.
+- [CAL #52](https://github.com/Mujshanan/CAL/pull/52) is green on its exact feature head but stacked on #44; treat it as a validated signed-authorization/override patch, not yet a clean mainline integration.
+- [CAL #39](https://github.com/Mujshanan/CAL/pull/39) is a clean mainline Lean-only subset (six files; mergeable/clean). Its five Lean proof files match the corresponding files in the #10/#44/#52 stack. Its CI passed on the PR head, but current main has advanced two commits beyond its base, so rerun validation against current main before integration.
+- The #10/#44 stack includes additional Rust CRT and shared-vector work not contained in #39. That work must be ported/reconciled separately; do not assume #39 subsumes #10.
+
+**Recommended integration path (no merges performed):**
+1. Use current CAL main (`dc5d26538261b38ac0868270165510ddc7c1ee76`) as the clean integration base.
+2. Revalidate/refresh the #39 Lean-only candidate against current main.
+3. Build a new clean mainline candidate that reconciles the #10 Rust CRT/formal prerequisites, #44 CRT transfer/conformance patch and #52 signed authorization/override patch. Preserve current mainline source changes when reconciling workflow, README and package-export files; do not retarget #44 or #52 directly to main because their branch heads include unrelated inherited history.
+4. Run full Python 3.11/3.12, Rust, shared fixtures, Lean, rootless Podman, ledger-adapter and sidecar tests on the clean candidate.
+5. Only after CAL clean candidate passes, retarget Tessera #94's optional CAL dependency from `feat/cal-signed-authorization-boundary` to the approved CAL mainline branch/immutable commit and rerun Python 3.12/3.13, IFC and cross-repository sidecar tests.
+6. Re-scope MovingSpace #74 after the CAL integration path is settled; do not merge its duplicate operational `src/cal/` package.
+
+Comments documenting this blocker and sequencing were added to CAL #10, #39, #44, #52 and Tessera #94. All PRs remain open; no branches were merged, rebased, retargeted or closed. The prior green checks remain valid for their tested feature heads, not for a future clean mainline candidate.
