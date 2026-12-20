@@ -274,3 +274,29 @@ Final exact-head validation for `99e42c98a4d274aee083ba53060a02365038a7b9` is gr
 - general CI #1076: passed, including Python 3.11, Python 3.12 and Tessera sidecar compatibility.
 
 This closes the identified P0 rootless-sandbox validation blocker on this PR head. It does not itself approve merge or certify production deployment/key custody. CAL #44 remains draft pending full PR review and explicit merge authorization.
+
+
+### CAL signed authorization port — staged in CAL and Tessera (2026-12-20)
+
+Created [CAL #52](https://github.com/Mujshanan/CAL/pull/52), tracked by [CAL #51](https://github.com/Mujshanan/CAL/issues/51), stacked on the validated CAL #44 CRT branch. The port now covers:
+- Ed25519-signed authorization events with an explicit independently supplied public-key trust map;
+- CALEngine pre-dispatch signature and binding verification;
+- external-assurance admission and persisted-history signature revalidation;
+- atomic authorization sequence/replay checks; generic ledger append cannot create `cal.authorization`;
+- signed override context binding: task input, evidence hash, original verdict, reason, principal, action and scope; generic ledger append cannot create `cal.override`;
+- run-closure verification with required authority trust pins;
+- fail-closed rejection of unsigned legacy authorization history.
+
+Created [Tessera #94](https://github.com/Mujshanan/Tessera/pull/94) as the consumer update. It provisions the private key to the isolated sidecar through the child process environment (not the JSON config/request), carries the public-key pin in host configuration, and switches the optional CAL dependency from MovingSpace to the canonical CAL repository. The branch is temporarily pinned to CAL #52 for stacked integration validation.
+
+**Exact-head validation for CAL #52 head `836db2fffd087752948c8097b4cbb2b1df86b9af`:**
+- General Python 3.11 and 3.12: 216 passed, 6 skipped on each; lint passed.
+- Tessera sidecar compatibility: passed.
+- Signed authorization/override tests on Python 3.11 and 3.12: passed.
+- Rootless Podman integration: passed.
+- Rust CRT, Python CRT vectors and CRT ledger adapter: passed.
+- Lean CRT verification was still running at the latest check.
+
+**Tessera #94 head `f1af4b0202f866010ae9026356e66c4ee3371fe2`:** Python 3.12, Python 3.13 and IFC integration passed.
+
+No PR was merged. CAL #52 and Tessera #94 remain draft. MovingSpace #74 remains draft; its duplicate operational `src/cal/` implementation has not been removed. Reconcile or retire #74 only after CAL #52 is fully validated and merge sequencing is explicitly approved. Production key custody, rotation/revocation, HSM integration and external ledger anchoring remain open deployment obligations.
